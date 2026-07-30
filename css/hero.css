@@ -128,7 +128,7 @@
     display: flex;
     align-items: center; 
   }
-
+  
   .hero__portfolio-grid {
     grid-template-columns: 1.05fr .95fr;
     gap: var(--gap-col);
