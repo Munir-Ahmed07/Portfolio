@@ -269,3 +269,11 @@
   .header__portfolio-backdrop,
   .header__portfolio-drawer { display: none; }
 }
+@media screen and (max-width:767px) {
+  .header__portfolio {
+    padding-block: 8px 0;  
+  }
+  .header__portfolio.is-shrunk {
+    padding-block: 0;
+  }
+}
