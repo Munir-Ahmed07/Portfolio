@@ -1,0 +1,276 @@
+/* ==========================================================================
+   footer.css
+   The mockup crops the footer, so this is built out fully in the same style:
+     1. a dark four-column band
+     2. the design's signature orange strip
+     3. a near-black copyright line
+   ========================================================================== */
+
+.footer__portfolio {
+  background-color: var(--color-bg-deep);
+}
+
+/* --------------------------------------------------------------------------
+   1. Dark band
+   -------------------------------------------------------------------------- */
+.footer__portfolio-top {
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__portfolio-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(30px, 5vw, 44px);
+  padding-block: clamp(40px, 7vw, 68px);
+}
+
+.footer__portfolio-col--brand {
+  max-width: 34ch;
+}
+
+/* --- Brand --------------------------------------------------------------- */
+.footer__portfolio-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.footer__portfolio-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--color-brand);
+  flex: none;
+}
+
+.footer__portfolio-logo-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer__portfolio-logo-text {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.footer__portfolio-logo-accent {
+  color: var(--color-brand);
+}
+
+.footer__portfolio-about {
+  margin-top: 14px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.75;
+}
+
+.footer__portfolio-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.footer__portfolio-social-link {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  transition: background-color var(--speed) var(--ease),
+              border-color var(--speed) var(--ease),
+              color var(--speed) var(--ease),
+              transform var(--speed) var(--ease);
+}
+
+.footer__portfolio-social-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .footer__portfolio-social-link:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-on-brand);
+    transform: translateY(-3px);
+  }
+}
+
+/* --- Link columns -------------------------------------------------------- */
+.footer__portfolio-heading {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer__portfolio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 16px;
+}
+
+.footer__portfolio-link {
+  display: inline-block;
+  padding-block: 7px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+  transition: color var(--speed) var(--ease);
+}
+
+.footer__portfolio-link:hover {
+  color: var(--color-brand);
+}
+
+/* --- Contact column ------------------------------------------------------ */
+.footer__portfolio-list--contact {
+  gap: 10px;
+}
+
+.footer__portfolio-contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.footer__portfolio-contact-icon {
+  width: 17px;
+  height: 17px;
+  margin-top: 9px;
+  color: var(--color-brand);
+  flex: none;
+}
+
+.footer__portfolio-contact .footer__portfolio-text {
+  padding-block: 7px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.footer__portfolio-cv {
+  margin-top: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Orange strip — the mockup's signature band
+   -------------------------------------------------------------------------- */
+.footer__portfolio-bar {
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.footer__portfolio-bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-block: 18px;
+  text-align: center;
+}
+
+.footer__portfolio-bar-brand {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.footer__portfolio-bar-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+}
+
+.footer__portfolio-bar-link {
+  display: inline-block;
+  padding-block: 4px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  transition: opacity var(--speed) var(--ease);
+}
+
+.footer__portfolio-bar-link:hover {
+  opacity: 0.68;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__portfolio-bar-social {
+  display: flex;
+  gap: 8px;
+}
+
+.footer__portfolio-bar-social-link {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transition: background-color var(--speed) var(--ease);
+}
+
+.footer__portfolio-bar-social-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer__portfolio-bar-social-link:hover {
+  background-color: rgba(15, 17, 14, 0.14);
+}
+
+.footer__portfolio-bar :focus-visible {
+  outline-color: var(--color-on-brand);
+}
+
+/* --------------------------------------------------------------------------
+   3. Copyright strip
+   -------------------------------------------------------------------------- */
+.footer__portfolio-copyright {
+  padding: 14px var(--container-pad) max(14px, env(safe-area-inset-bottom));
+  background-color: #000;
+  color: var(--color-text-dim);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   560px+ — two link columns side by side
+   ========================================================================== */
+@media (min-width: 560px) {
+  .footer__portfolio-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__portfolio-col--brand {
+    grid-column: 1 / -1;
+    max-width: 46ch;
+  }
+
+  .footer__portfolio-bar-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   860px+ — the full four-column footer
+   ========================================================================== */
+@media (min-width: 860px) {
+  .footer__portfolio-wrapper {
+    grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+    gap: clamp(24px, 3vw, 48px);
+  }
+
+  .footer__portfolio-col--brand {
+    grid-column: auto;
+    max-width: 34ch;
+  }
+}

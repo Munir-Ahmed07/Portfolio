@@ -1,0 +1,192 @@
+/* ==========================================================================
+   work.css — project cards
+   Mobile: a snap-scrolling carousel with the dot indicators from the mockup.
+   Desktop: a plain three-column grid (the carousel JS goes inert).
+   ========================================================================== */
+
+.work__portfolio {
+  padding-block: 0 var(--section-space);
+}
+
+/* --- Track: horizontal carousel on mobile ------------------------------- */
+.work__portfolio-track {
+  display: flex;
+  gap: 16px;
+  /* Bleed to both screen edges so a card can peek in from the side */
+  margin-inline: calc(var(--container-pad) * -1);
+  padding-inline: var(--container-pad);
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-pad);
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Hide the scrollbar — the dots communicate position instead */
+  scrollbar-width: none;
+}
+
+.work__portfolio-track::-webkit-scrollbar {
+  display: none;
+}
+
+.work__portfolio-card {
+  flex: 0 0 min(88%, 340px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: border-color var(--speed) var(--ease),
+              transform var(--speed) var(--ease),
+              box-shadow var(--speed) var(--ease);
+}
+
+/* The reveal transform fights the snap scroller, so cards are shown outright
+   while the carousel is active. The grid at 860px+ re-enables it. */
+@media (max-width: 859.98px) {
+  .work__portfolio-card.reveal__portfolio {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.work__portfolio-card-media {
+  aspect-ratio: 3 / 2;
+  background-color: var(--color-bg-deep);
+  overflow: hidden;
+}
+
+.work__portfolio-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+
+.work__portfolio-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(18px, 3vw, 24px);
+}
+
+.work__portfolio-card-title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+
+.work__portfolio-card-text {
+  margin-top: 9px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.7;
+}
+
+.work__portfolio-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.work__portfolio-card-tag {
+  padding: 4px 11px;
+  background-color: rgba(252, 131, 1, 0.1);
+  border: 1px solid rgba(252, 131, 1, 0.24);
+  border-radius: var(--radius-pill);
+  color: var(--color-brand);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.work__portfolio-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  /* Pin the link to the bottom so cards of differing text length align */
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--color-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: color var(--speed) var(--ease), gap var(--speed) var(--ease);
+  align-self: flex-start;
+}
+
+.work__portfolio-card-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.work__portfolio-card-link:hover {
+  color: var(--color-brand);
+  gap: 12px;
+}
+
+@media (hover: hover) {
+  .work__portfolio-card:hover {
+    border-color: rgba(252, 131, 1, 0.45);
+    box-shadow: var(--shadow-card);
+  }
+
+  .work__portfolio-card:hover .work__portfolio-card-media img {
+    transform: scale(1.05);
+  }
+}
+
+/* --- Dots (mobile only) -------------------------------------------------- */
+.work__portfolio-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.work__portfolio-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  background-color: #3a3a3a;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--speed) var(--ease), width var(--speed) var(--ease);
+}
+
+.work__portfolio-dot.is-active {
+  width: 26px;
+  background-color: var(--color-brand);
+}
+
+/* Grows the tap target to ~45px without inflating the visible dot */
+.work__portfolio-dot::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+}
+
+/* ==========================================================================
+   860px+ — grid layout, carousel behaviour retired
+   ========================================================================== */
+@media (min-width: 860px) {
+  .work__portfolio-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 2.4vw, 24px);
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-bottom: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .work__portfolio-card {
+    flex: initial;
+  }
+
+  .work__portfolio-dots {
+    display: none;
+  }
+}

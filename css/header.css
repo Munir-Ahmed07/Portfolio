@@ -1,0 +1,297 @@
+/* ==========================================================================
+   header.css — sticky top bar, desktop nav and the mobile slide-in drawer
+   ========================================================================== */
+
+.header__portfolio {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg-deep);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--speed) var(--ease),
+              box-shadow var(--speed) var(--ease);
+}
+
+/* Added by js/main.js once the page is scrolled */
+.header__portfolio.is-stuck {
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.header__portfolio-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--header-h);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* --- Logo ---------------------------------------------------------------- */
+.header__portfolio-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: auto;
+  flex: none;
+}
+
+.header__portfolio-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  color: var(--color-brand);
+  flex: none;
+}
+
+.header__portfolio-logo-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.header__portfolio-logo-text {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.header__portfolio-logo-accent {
+  color: var(--color-brand);
+}
+
+/* --- Desktop nav (hidden on mobile) ------------------------------------- */
+.header__portfolio-nav {
+  display: none;
+}
+
+.header__portfolio-nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 36px);
+}
+
+.header__portfolio-nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 2px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--speed) var(--ease);
+}
+
+.header__portfolio-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  background-color: var(--color-brand);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.4);
+  transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease);
+}
+
+.header__portfolio-nav-link:hover,
+.header__portfolio-nav-link.is-active {
+  color: var(--color-brand);
+}
+
+.header__portfolio-nav-link.is-active::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* --- Contact pill (hidden on mobile, the drawer carries it instead) ------ */
+.header__portfolio-cta {
+  display: none;
+  min-height: 40px;
+  padding: 9px 24px;
+  flex: none;
+}
+
+/* --- Hamburger ---------------------------------------------------------- */
+.header__portfolio-toggle {
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  flex: none;
+}
+
+.header__portfolio-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: background-color var(--speed) var(--ease);
+}
+
+.header__portfolio-toggle-bar:nth-child(2) {
+  width: 15px;
+  margin-left: auto;
+  background-color: var(--color-brand);
+}
+
+.header__portfolio-toggle[aria-expanded="true"] .header__portfolio-toggle-bar {
+  background-color: var(--color-brand);
+}
+
+/* --- Backdrop ----------------------------------------------------------- */
+.header__portfolio-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background-color: rgba(0, 0, 0, 0.62);
+  opacity: 0;
+  transition: opacity var(--speed) var(--ease);
+}
+
+.header__portfolio-backdrop.is-open {
+  opacity: 1;
+}
+
+/* `display` declared in a class rule out-specifies the UA's [hidden] rule,
+   so the attribute has to be honoured explicitly — otherwise the closed
+   drawer stays in the tab order and is read out by screen readers. */
+.header__portfolio-backdrop[hidden],
+.header__portfolio-drawer[hidden] {
+  display: none;
+}
+
+/* --- Mobile drawer ------------------------------------------------------ */
+.header__portfolio-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, 86vw);
+  /* dvh keeps the drawer full-height even as mobile browser chrome collapses */
+  height: 100dvh;
+  padding: max(18px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom));
+  background-color: var(--color-bg-deep);
+  border-left: 1px solid var(--color-border);
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition: transform 0.3s var(--ease);
+}
+
+.header__portfolio-drawer.is-open {
+  transform: none;
+}
+
+.header__portfolio-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__portfolio-drawer-title {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.header__portfolio-drawer-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  color: var(--color-text);
+  transition: color var(--speed) var(--ease);
+}
+
+.header__portfolio-drawer-close svg {
+  width: 21px;
+  height: 21px;
+}
+
+.header__portfolio-drawer-close:hover {
+  color: var(--color-brand);
+}
+
+.header__portfolio-drawer-list {
+  display: flex;
+  flex-direction: column;
+  padding-block: 8px;
+}
+
+.header__portfolio-drawer-link {
+  display: block;
+  padding: 15px 2px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--speed) var(--ease), padding-left var(--speed) var(--ease);
+}
+
+.header__portfolio-drawer-link:hover,
+.header__portfolio-drawer-link.is-active {
+  color: var(--color-brand);
+  padding-left: 8px;
+}
+
+.header__portfolio-drawer-foot {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.header__portfolio-drawer-btn {
+  width: 100%;
+}
+
+.header__portfolio-drawer-meta {
+  margin-top: 16px;
+  color: var(--color-text-dim);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  /* Long email must wrap rather than widen the drawer */
+  overflow-wrap: anywhere;
+}
+
+.header__portfolio-drawer-meta a:hover {
+  color: var(--color-brand);
+}
+
+/* ==========================================================================
+   Desktop — swap the hamburger for the real nav
+   ========================================================================== */
+@media (min-width: 860px) {
+  .header__portfolio-nav,
+  .header__portfolio-cta {
+    display: block;
+  }
+
+  .header__portfolio-cta {
+    display: inline-flex;
+  }
+
+  .header__portfolio-nav {
+    /* Centre the nav, with the logo pushed left and the CTA right */
+    margin-inline: auto;
+  }
+
+  .header__portfolio-toggle,
+  .header__portfolio-backdrop,
+  .header__portfolio-drawer {
+    display: none !important;
+  }
+
+  .header__portfolio-logo-text {
+    font-size: 1.125rem;
+  }
+}
