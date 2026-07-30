@@ -1,0 +1,177 @@
+/* ==========================================================================
+   LAYOUT
+   Container, section rhythm, section headings (the light/bold split),
+   the animated hairline dividers, and the background grid lines.
+   ========================================================================== */
+
+/* ---------- Container -------------------------------------------------------- */
+
+.container__portfolio {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* ---------- Section shell ----------------------------------------------------- */
+
+.section__portfolio {
+  position: relative;
+  z-index: var(--z-body);
+  padding-block: var(--section-y);
+}
+
+/* Every section is anchored, and the sticky header must not cover the heading
+   when a nav link lands on it. */
+.section__portfolio[id] { scroll-margin-top: var(--header-h); }
+
+.section__portfolio--wash { background: var(--c-bg-2); }
+
+/* ---------- Section heading ---------------------------------------------------- */
+
+.section__portfolio-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.section__portfolio-head--center {
+  align-items: center;
+  text-align: center;
+}
+
+.section__portfolio-head--left { align-items: flex-start; }
+
+/* The two-tone split heading: light weight + muted colour, then bold + white.
+   Used by every section title, and by the hero h1. */
+.split__portfolio {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  color: var(--c-text-3);
+}
+
+.split__portfolio b,
+.split__portfolio strong {
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+
+/* Stacked variant — "About" over "My Journey". */
+.split__portfolio--stack b { display: block; }
+
+/* ---------- Dividers ----------------------------------------------------------- */
+
+/* A 1px full-width rule that scans in from the left on scroll. The scaleX
+   transform is compositor-only; animating `width` would relayout every frame. */
+.divider__portfolio {
+  position: relative;
+  height: 1px;
+  background: var(--c-line-2);
+  transform: scaleX(1);
+  transform-origin: left center;
+  /* Contains the travelling head below. Without this it sweeps a full
+     viewport past the right edge and widens the document. */
+  overflow: hidden;
+}
+
+/* A brighter head that races along the rule as it draws, then fades. The
+   pseudo-element cannot be tweened by GSAP, so it runs as a keyframe
+   animation triggered by the `.is-drawn` class the ScrollTrigger adds. */
+.divider__portfolio::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -160px;
+  width: 160px;
+  background: linear-gradient(90deg, transparent, var(--c-accent), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.divider__portfolio.is-drawn::after {
+  animation: divider-scan__portfolio 1.5s var(--e-smooth) forwards;
+}
+
+/* `left` rather than a transform, because the travel distance has to be a
+   percentage of the PARENT's width — transform percentages resolve against
+   the element's own size. It runs once, on a 1px element, so the layout cost
+   is irrelevant. */
+@keyframes divider-scan__portfolio {
+  0%   { left: -160px; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: .7; }
+  100% { left: 100%;   opacity: 0; }
+}
+
+/* Reduced motion: the rule is simply present, no travelling head. */
+html.reduce-motion .divider__portfolio::after { display: none; }
+
+/* Full-bleed divider used between sections, inset to the container. */
+.divider__portfolio--section {
+  max-width: var(--container);
+  margin-inline: auto;
+  margin-block: 0;
+}
+
+/* ---------- Background grid lines ------------------------------------------------ */
+
+/* Five fixed 1px rules behind everything. Deliberately individual elements
+   rather than a repeating-linear-gradient: gradients render blurry at
+   fractional device-pixel-ratios and shimmer while scrolling, and separate
+   elements can each be animated on their own. */
+.gridlines__portfolio {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grid);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gridlines__portfolio span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--c-grid);
+  transform: scaleY(1);
+  transform-origin: top center;
+}
+
+.gridlines__portfolio span:nth-child(1) { left: 16.666%; }
+.gridlines__portfolio span:nth-child(2) { left: 33.333%; }
+.gridlines__portfolio span:nth-child(3) { left: 50%; }
+.gridlines__portfolio span:nth-child(4) { left: 66.666%; }
+.gridlines__portfolio span:nth-child(5) { left: 83.333%; }
+
+/* On narrow screens five rules is visual noise — keep the outer two. */
+@media (max-width: 559px) {
+  .gridlines__portfolio span:nth-child(2),
+  .gridlines__portfolio span:nth-child(3),
+  .gridlines__portfolio span:nth-child(4) { display: none; }
+}
+
+/* ---------- Two-column grid --------------------------------------------------------- */
+
+.split-grid__portfolio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-col);
+}
+
+@media (min-width: 860px) {
+  .split-grid__portfolio { grid-template-columns: .85fr 1.15fr; }
+}
+
+/* ---------- Utilities ---------------------------------------------------------------- */
+
+.u-mono__portfolio {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-text-5);
+}
+
+.u-center__portfolio { text-align: center; }

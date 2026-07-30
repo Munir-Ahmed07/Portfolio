@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Munir Ahmed">
-  <rect width="64" height="64" rx="16" fill="#0F110E"/>
-  <circle cx="32" cy="32" r="17" fill="none" stroke="#FC8301" stroke-width="6"/>
-  <circle cx="32" cy="32" r="5" fill="#FC8301"/>
+  <rect width="64" height="64" rx="16" fill="#050505"/>
+  <text x="32" y="45" text-anchor="middle"
+        font-family="Poppins, Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="38" font-weight="700" fill="#F2F2F2">M</text>
+  <circle cx="52" cy="46" r="3.5" fill="#F2F2F2"/>
 </svg>

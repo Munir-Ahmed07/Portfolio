@@ -1,0 +1,98 @@
+/* ==========================================================================
+   PROJECTS
+   Centred heading over a card grid. Each card: year + status badge, title,
+   subtitle, description, and a tech chip row pinned to the bottom.
+   1 column below 560px, 2 up to 1060px, 3 above.
+   ========================================================================== */
+
+.projects__portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-card);
+}
+
+@media (min-width: 560px) {
+  .projects__portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 1060, not 1200 — three 16px-radius cards sit comfortably in a 1240 container
+   well before the large breakpoint. Explicit queries rather than auto-fit so
+   the orphan row is controlled rather than left to the browser. */
+@media (min-width: 1060px) {
+  .projects__portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Card ---------------------------------------------------------------- */
+
+.projects__portfolio-card {
+  gap: var(--s-4);
+  min-height: 100%;
+}
+
+.projects__portfolio-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.projects__portfolio-year {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-text-4);
+}
+
+.projects__portfolio-title {
+  margin-top: var(--s-2);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-h3);
+  color: var(--c-text);
+}
+
+.projects__portfolio-subtitle {
+  font-size: 1.0625rem;
+  font-weight: var(--fw-light);
+  line-height: 1.4;
+  color: var(--c-text-3);
+}
+
+.projects__portfolio-text {
+  font-size: var(--fs-small);
+  line-height: 1.7;
+  color: var(--c-text-4);
+}
+
+/* `margin-top:auto` pushes the chips to the bottom of every card, so they
+   baseline-align across a row even when the descriptions differ in length. */
+.projects__portfolio-card .chip-row__portfolio {
+  margin-top: auto;
+  padding-top: var(--s-5);
+}
+
+/* ---------- Link affordance -------------------------------------------------------- */
+
+.projects__portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-3);
+  transition: color var(--t-base) var(--e-smooth);
+}
+
+.projects__portfolio-link svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t-base) var(--e-out);
+}
+
+.projects__portfolio-link:hover { color: var(--c-accent); }
+.projects__portfolio-link:hover svg { transform: translate(3px, -3px); }

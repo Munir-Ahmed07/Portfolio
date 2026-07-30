@@ -1,0 +1,97 @@
+/* ==========================================================================
+   MOTION
+   Initial states for scroll reveals, and the fallbacks that guarantee content
+   is visible when animation cannot run.
+
+   THE LOAD-BEARING RULE OF THIS FILE:
+   the hidden state is applied only when JavaScript is present AND motion is
+   wanted AND GSAP actually loaded. If any of those is false, nothing is ever
+   hidden. Reveals hide with opacity/transform only — never `display` or
+   `visibility` — so text stays in the accessibility tree and Ctrl+F, screen
+   readers and search crawlers all keep working regardless.
+   ========================================================================== */
+
+html.js:not(.reduce-motion):not(.no-gsap) .reveal__portfolio {
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: opacity, transform;
+}
+
+/* The IntersectionObserver fallback path (GSAP missing) uses a CSS transition
+   instead of a tween. */
+html.no-gsap:not(.reduce-motion) .reveal__portfolio {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--t-reveal) var(--e-out),
+    transform var(--t-reveal) var(--e-out);
+}
+
+html.no-gsap .reveal__portfolio.is-inview,
+html.reduce-motion .reveal__portfolio {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered children: the parent carries the class, direct children animate.
+   GSAP reads them via a selector, so only the initial state lives here. */
+html.js:not(.reduce-motion):not(.no-gsap) .reveal-stagger__portfolio > * {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+html.reduce-motion .reveal-stagger__portfolio > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Divider fallbacks ------------------------------------------------- */
+
+/* GSAP draws these from scaleX(0). Without it they must simply be present. */
+html.js:not(.reduce-motion):not(.no-gsap) .divider__portfolio { transform: scaleX(0); }
+html.no-gsap .divider__portfolio,
+html.reduce-motion .divider__portfolio { transform: scaleX(1); }
+
+html.js:not(.reduce-motion):not(.no-gsap) .gridlines__portfolio span { transform: scaleY(0); }
+html.no-gsap .gridlines__portfolio span,
+html.reduce-motion .gridlines__portfolio span { transform: scaleY(1); }
+
+/* ---------- Hero intro -------------------------------------------------------- */
+
+/* The hero is on screen at scroll 0, so it gets a plain timeline played after
+   the preloader lifts — never a ScrollTrigger, which would fire behind the
+   overlay and be finished before anyone saw it. */
+html.js:not(.reduce-motion):not(.no-gsap) [data-hero-in] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.reduce-motion [data-hero-in],
+html.no-gsap [data-hero-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Floating hero portrait --------------------------------------------- */
+
+@keyframes float__portfolio {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+html.is-ready:not(.reduce-motion) .float__portfolio {
+  animation: float__portfolio 6s var(--e-smooth) infinite;
+}
+
+/* ---------- Reduced motion: the blanket off-switch -------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

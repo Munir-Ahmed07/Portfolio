@@ -1,0 +1,180 @@
+/* ==========================================================================
+   SKILLS
+   A full-width accordion. Each row: title + description left, monospace
+   index + chevron right, hairline rule between rows. Opening a row reveals
+   a two-column grid of proficiency bars.
+   ========================================================================== */
+
+.skills__portfolio-list {
+  border-top: 1px solid var(--c-line-2);
+}
+
+.skills__portfolio-item {
+  border-bottom: 1px solid var(--c-line-2);
+  transition: background-color var(--t-base) var(--e-smooth);
+}
+
+/* The open row gets a faint wash so it reads as a panel, matching the
+   reference where the expanded block sits slightly proud of the list. */
+.skills__portfolio-item:has(> h3 > [aria-expanded="true"]) {
+  background: var(--c-surface);
+}
+
+/* The heading exists purely so the accordion titles land in a screen reader's
+   heading list. It carries no visual weight of its own. */
+.skills__portfolio-heading {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Trigger ------------------------------------------------------------- */
+
+.skills__portfolio-trigger {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  column-gap: var(--s-4);
+  row-gap: var(--s-1);
+  width: 100%;
+  padding: clamp(20px, 2.6vw, 32px) clamp(4px, 1.5vw, 24px);
+  text-align: left;
+  transition: padding-left var(--t-base) var(--e-out);
+}
+
+.skills__portfolio-trigger:hover { padding-left: clamp(12px, 2.2vw, 32px); }
+
+.skills__portfolio-title {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-h3);
+  color: var(--c-text-2);
+  transition: color var(--t-base) var(--e-smooth);
+}
+
+.skills__portfolio-trigger:hover .skills__portfolio-title,
+.skills__portfolio-trigger[aria-expanded="true"] .skills__portfolio-title {
+  color: var(--c-text);
+}
+
+.skills__portfolio-desc {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--c-text-5);
+}
+
+.skills__portfolio-index {
+  grid-column: 2;
+  grid-row: 1 / -1;
+}
+
+.skills__portfolio-trigger[aria-expanded="true"] .skills__portfolio-index {
+  color: var(--c-text-3);
+}
+
+.skills__portfolio-chevron {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  width: 18px;
+  height: 18px;
+  stroke: var(--c-text-4);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform var(--t-base) var(--e-in-out),
+    stroke var(--t-base) var(--e-smooth);
+}
+
+/* aria-expanded is the single source of truth for the open state — there is no
+   parallel `.is-open` class to drift out of sync with it. */
+.skills__portfolio-trigger[aria-expanded="true"] .skills__portfolio-chevron {
+  transform: rotate(180deg);
+  stroke: var(--c-text-2);
+}
+
+/* ---------- Panel ------------------------------------------------------------------ */
+
+.skills__portfolio-panel { overflow: hidden; }
+
+/* Belt and braces: with JS off `hidden` alone should keep the panel closed,
+   but a `display` value on the element would beat it. */
+.skills__portfolio-panel[hidden] { display: none; }
+
+.skills__portfolio-panel-inner {
+  padding: 0 clamp(4px, 1.5vw, 24px) clamp(24px, 3vw, 40px);
+}
+
+.skills__portfolio-bars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-6) var(--gap-col);
+}
+
+/* ---------- Proficiency bar --------------------------------------------------------- */
+
+.skills__portfolio-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+}
+
+.skills__portfolio-bar-label {
+  font-size: var(--fs-small);
+  color: var(--c-text-2);
+}
+
+.skills__portfolio-bar-value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-text-4);
+}
+
+.skills__portfolio-bar-track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 2px;
+  background: var(--c-track);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Animates scaleX, never width: a transform is compositor-only, whereas width
+   forces a layout pass on every frame. Because the fill is a flat 2px line,
+   horizontal scaling causes no visible distortion.
+   The resting value is the real level, so the bar is correct with JS off. */
+.skills__portfolio-bar-track i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--c-accent);
+  transform: scaleX(var(--level, 1));
+  transform-origin: left center;
+}
+
+/* ---------- Breakpoints ----------------------------------------------------------------- */
+
+/* Below 560px the one-line description is noise next to a 17px title. */
+@media (max-width: 559px) {
+  .skills__portfolio-desc { display: none; }
+}
+
+@media (min-width: 860px) {
+  .skills__portfolio-trigger {
+    grid-template-columns: minmax(200px, 26%) 1fr auto auto;
+    row-gap: 0;
+  }
+
+  .skills__portfolio-title { grid-column: 1; grid-row: 1; }
+  .skills__portfolio-desc  { grid-column: 2; grid-row: 1; }
+  .skills__portfolio-index { grid-column: 3; grid-row: 1; }
+  .skills__portfolio-chevron { grid-column: 4; grid-row: 1; }
+
+  .skills__portfolio-bars { grid-template-columns: repeat(2, 1fr); }
+}

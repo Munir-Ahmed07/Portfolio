@@ -1,0 +1,129 @@
+/* ==========================================================================
+   PRELOADER
+   "MunirAhmed. Loading" centred on a full-viewport overlay.
+
+   Styled visible from first paint with no JavaScript involved, so there is
+   never a flash of un-preloaded content — and so GSAP can set its initial
+   hidden states behind it, invisibly.
+   ========================================================================== */
+
+.preloader__portfolio {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-4);
+  min-height: 100svh;   /* svh, not dvh — dvh re-lays-out on every iOS URL-bar
+                           move, which would cascade into refresh churn */
+  padding: var(--container-pad);
+  background: var(--c-bg);
+  text-align: center;
+  will-change: clip-path, opacity;
+}
+
+/* The overlay lives outside the flow once the handoff is done. JS removes the
+   element entirely, but this is the belt-and-braces state. */
+.preloader__portfolio.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Wordmark ------------------------------------------------------------ */
+
+.preloader__portfolio-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--s-3);
+}
+
+.preloader__portfolio-brand {
+  font-size: clamp(1.75rem, 1.1rem + 3vw, 3rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  color: var(--c-text);
+}
+
+.preloader__portfolio-word {
+  font-size: clamp(1.75rem, 1.1rem + 3vw, 3rem);
+  font-weight: var(--fw-light);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  color: var(--c-text-4);
+}
+
+/* Three dots that pulse in sequence after "Loading". */
+.preloader__portfolio-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-self: center;
+  padding-bottom: 6px;
+}
+
+.preloader__portfolio-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c-text-4);
+  animation: preloader-dot__portfolio 1.2s var(--e-smooth) infinite;
+}
+
+.preloader__portfolio-dots i:nth-child(2) { animation-delay: .16s; }
+.preloader__portfolio-dots i:nth-child(3) { animation-delay: .32s; }
+
+@keyframes preloader-dot__portfolio {
+  0%, 60%, 100% { opacity: .25; transform: translateY(0); }
+  30%           { opacity: 1;   transform: translateY(-4px); }
+}
+
+/* ---------- Progress ------------------------------------------------------------- */
+
+.preloader__portfolio-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+}
+
+.preloader__portfolio-bar {
+  position: relative;
+  width: min(52vw, 240px);
+  height: 1px;
+  background: var(--c-line-2);
+  overflow: hidden;
+}
+
+.preloader__portfolio-bar i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.preloader__portfolio-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-text-4);
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  text-align: right;
+}
+
+/* ---------- Reduced motion ----------------------------------------------------------- */
+
+/* No counter theatre, no pulsing dots — just a brief hold and a fade. */
+html.reduce-motion .preloader__portfolio-dots i { animation: none; opacity: .4; }
+html.reduce-motion .preloader__portfolio-meta { display: none; }
+
+/* ---------- No-JS ---------------------------------------------------------------------- */
+
+/* If scripting is off the overlay would trap the page forever, so it is only
+   shown when the inline <head> script has confirmed JS is running. */
+html:not(.js) .preloader__portfolio { display: none; }

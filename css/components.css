@@ -1,0 +1,327 @@
+/* ==========================================================================
+   COMPONENTS
+   The primitives that recur across four or more sections: eyebrow labels,
+   pill and icon buttons, chips, badges, card surfaces, form fields and the
+   monospace index/label rows.
+   ========================================================================== */
+
+/* ---------- Eyebrow ------------------------------------------------------------ */
+
+.eyebrow__portfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-eyebrow);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--c-text-4);
+}
+
+/* A short rule before the label. Suppressed on the centred variant, where the
+   reference shows the label on its own. */
+.eyebrow__portfolio::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--c-line-3);
+  flex: none;
+}
+
+.section__portfolio-head--center .eyebrow__portfolio::before { display: none; }
+
+/* ---------- Buttons ------------------------------------------------------------- */
+
+.btn__portfolio {
+  --btn-bg: var(--c-accent);
+  --btn-fg: var(--c-text-inv);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 46px;
+  padding: var(--s-3) var(--s-6);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semi);
+  line-height: 1;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  border-radius: var(--r-pill);
+  transition:
+    background-color var(--t-base) var(--e-smooth),
+    box-shadow var(--t-base) var(--e-smooth),
+    opacity var(--t-fast) linear;
+  will-change: transform;
+}
+
+.btn__portfolio:hover {
+  background: var(--c-accent-2);
+  box-shadow: var(--shadow-pill);
+}
+
+.btn__portfolio:active { background: #d0d0d0; }
+
+.btn__portfolio[disabled] {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.btn__portfolio svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t-base) var(--e-out);
+}
+
+.btn__portfolio:hover svg { transform: translateX(3px); }
+
+/* Outline variant — used in the footer and as a secondary hero action. */
+.btn__portfolio--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-text-2);
+  border: 1px solid var(--c-line-3);
+}
+
+.btn__portfolio--ghost:hover {
+  --btn-fg: var(--c-text);
+  background: var(--c-surface-2);
+  border-color: var(--c-line-hi);
+  box-shadow: none;
+}
+
+/* Square icon button — the CV download in the header. */
+.btn__portfolio--icon {
+  --btn-bg: var(--c-surface-2);
+  --btn-fg: var(--c-text-2);
+
+  width: 42px;
+  height: 42px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+}
+
+.btn__portfolio--icon:hover {
+  --btn-bg: var(--c-surface-3);
+  --btn-fg: var(--c-text);
+  border-color: var(--c-line-3);
+  box-shadow: none;
+}
+
+.btn__portfolio--icon svg { width: 18px; height: 18px; }
+.btn__portfolio--icon:hover svg { transform: none; }
+
+/* ---------- Chips (tech tags) -------------------------------------------------------- */
+
+.chip__portfolio {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px var(--s-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-xs);
+  color: var(--c-text-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    border-color var(--t-fast) var(--e-smooth),
+    color var(--t-fast) var(--e-smooth);
+}
+
+.chip__portfolio:hover {
+  border-color: var(--c-line-3);
+  color: var(--c-text-2);
+}
+
+.chip-row__portfolio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* ---------- Badge (the "VERIFIED"-style pill) ------------------------------------------ */
+
+.badge__portfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--s-3);
+  background: var(--c-surface-3);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-pill);
+  color: var(--c-text-4);
+  font-size: 9px;
+  font-weight: var(--fw-semi);
+  letter-spacing: .18em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.badge__portfolio::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c-text-3);
+  flex: none;
+}
+
+/* ---------- Card surface ------------------------------------------------------------- */
+
+.card__portfolio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 28px);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  transition:
+    background-color var(--t-base) var(--e-smooth),
+    border-color var(--t-base) var(--e-smooth),
+    box-shadow var(--t-base) var(--e-smooth);
+}
+
+/* A soft highlight that follows nothing — just lifts the card off the page. */
+.card__portfolio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--glow-soft);
+  opacity: 0;
+  transition: opacity var(--t-slow) var(--e-smooth);
+  pointer-events: none;
+}
+
+.card__portfolio:hover {
+  background: var(--c-surface-3);
+  border-color: var(--c-line-3);
+  box-shadow: var(--shadow-card);
+}
+
+.card__portfolio:hover::before { opacity: 1; }
+
+/* ---------- Form fields ---------------------------------------------------------------- */
+
+.field__portfolio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.field__portfolio-label {
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--c-text-4);
+}
+
+.field__portfolio-input,
+.field__portfolio-textarea {
+  width: 100%;
+  padding: var(--s-4);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  transition:
+    border-color var(--t-base) var(--e-smooth),
+    background-color var(--t-base) var(--e-smooth);
+}
+
+.field__portfolio-textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.field__portfolio-input::placeholder,
+.field__portfolio-textarea::placeholder { color: var(--c-text-5); }
+
+.field__portfolio-input:hover,
+.field__portfolio-textarea:hover { border-color: var(--c-line-2); }
+
+.field__portfolio-input:focus,
+.field__portfolio-textarea:focus {
+  outline: none;
+  background: var(--c-surface-3);
+  border-color: var(--c-line-hi);
+}
+
+.field__portfolio-input:focus-visible,
+.field__portfolio-textarea:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* Spam honeypot. Hidden from sight and from assistive tech, but a bot filling
+   every input in the form will trip it. */
+.honeypot__portfolio {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Monospace index / label rows ------------------------------------------------- */
+
+.index__portfolio {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-text-5);
+  white-space: nowrap;
+  transition: color var(--t-base) var(--e-smooth);
+}
+
+.meta-row__portfolio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+}
+
+.meta-row__portfolio dt {
+  flex: none;
+  min-width: 92px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-text-5);
+}
+
+.meta-row__portfolio dd {
+  color: var(--c-text-2);
+  font-size: var(--fs-body);
+  overflow-wrap: anywhere;
+  transition: color var(--t-fast) var(--e-smooth);
+}
+
+.meta-row__portfolio a:hover { color: var(--c-accent); }
+
+/* ---------- Status message (contact form) -------------------------------------------------- */
+
+.status__portfolio {
+  min-height: 22px;
+  font-size: var(--fs-small);
+  color: var(--c-text-4);
+}
+
+.status__portfolio[data-state="ok"]   { color: var(--c-text); }
+.status__portfolio[data-state="error"]{ color: #e5a3a3; }

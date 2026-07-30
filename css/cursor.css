@@ -1,0 +1,85 @@
+/* ==========================================================================
+   CUSTOM CURSOR
+   A solid dot plus a larger trailing ring. Everything here is gated behind
+   `html.has-cursor`, a class JS only ever adds on a fine pointer with motion
+   allowed — so on touch, under reduced motion, or with GSAP missing, the
+   native cursor is untouched and these rules never apply.
+   ========================================================================== */
+
+.cursor__portfolio {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+html.has-cursor .cursor__portfolio { opacity: 1; }
+
+/* Hidden until JS confirms it should exist, so it never flashes in the
+   top-left corner before the first mousemove. */
+html:not(.has-cursor) .cursor__portfolio { display: none; }
+
+.cursor__portfolio-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--c-accent);
+  border-radius: 50%;
+}
+
+.cursor__portfolio-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  transition:
+    width var(--t-base) var(--e-spring),
+    height var(--t-base) var(--e-spring),
+    margin var(--t-base) var(--e-spring),
+    background-color var(--t-base) var(--e-smooth),
+    border-color var(--t-base) var(--e-smooth);
+}
+
+/* Grown state over interactive elements. */
+html.has-cursor.cursor-hover .cursor__portfolio-ring {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(255, 255, 255, .6);
+}
+
+html.has-cursor.cursor-down .cursor__portfolio-ring {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+}
+
+/* Over text fields the ring shrinks away entirely so it does not fight the
+   caret. */
+html.has-cursor.cursor-text .cursor__portfolio-ring {
+  width: 2px;
+  height: 22px;
+  margin: -11px 0 0 -1px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, .5);
+  border-color: transparent;
+}
+
+/* ---------- Hiding the native cursor -------------------------------------------------- */
+
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"],
+html.has-cursor label { cursor: none; }
+
+/* ...but never over text entry. Hiding the caret cursor there is a real
+   usability regression, so the native I-beam stays. */
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select { cursor: auto; }

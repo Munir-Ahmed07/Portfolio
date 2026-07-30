@@ -4,44 +4,107 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Munir Ahmed — Shopify &amp; Frontend Web Developer</title>
-  <meta name="description" content="Munir Ahmed is a Shopify and frontend web developer with 3+ years of experience in theme customization, Liquid coding and store performance optimization. Based in Gilgit-Baltistan, Pakistan.">
+  <title>Munir Ahmed — Frontend &amp; Shopify Developer</title>
+  <meta name="description" content="Munir Ahmed is a frontend web developer and Shopify developer based in Skardu, Pakistan. Shopify theme development, Liquid customization and fast, responsive websites.">
   <meta name="author" content="Munir Ahmed">
-  <meta name="theme-color" content="#0F110E">
+  <meta name="theme-color" content="#050505">
 
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Munir Ahmed — Shopify &amp; Frontend Web Developer">
-  <meta property="og:description" content="Shopify developer with 3+ years of experience in theme customization, Liquid coding and store speed optimization.">
-  <meta property="og:image" content="assets/images/me-hero.png">
+  <meta property="og:title" content="Munir Ahmed — Frontend &amp; Shopify Developer">
+  <meta property="og:description" content="Frontend web developer and Shopify developer. Theme development, Liquid customization and store performance.">
+  <meta property="og:image" content="assets/images/me-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Flags that scripting is available, so the reveal-on-scroll styles only
-       hide content when there is JavaScript around to reveal it again.
-       Inline and before the stylesheets on purpose: it has to be set before
-       the first paint, otherwise the content flashes in and then hides. -->
-  <script>document.documentElement.classList.add('js');</script>
+  <!--
+    Runs before the first paint on purpose. It sets the gates the stylesheets
+    read, so nothing is ever hidden without JavaScript around to reveal it
+    again, and there is no flash of content styling itself twice.
 
-  <!-- Poppins webfont (plain <link>, no framework or library) -->
+    The watchdog is the last line of defence: if boot() never runs — a CDN
+    hangs, a script 404s, an exception is thrown — the page still opens.
+  -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js', 'is-loading');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          h.classList.add('reduce-motion');
+        }
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          h.classList.add('is-coarse');
+        }
+      } catch (e) { /* very old browser: fall through with motion on */ }
+
+      window.__pfWatchdog = setTimeout(function () {
+        h.classList.remove('is-loading');
+        h.classList.add('no-gsap', 'is-ready');
+        var p = document.getElementById('preloader');
+        if (p && p.parentNode) { p.parentNode.removeChild(p); }
+      }, 6000);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
 
-  <!-- Stylesheets: shared tokens first, then one file per section -->
+  <!-- The hero portrait is the LCP element, so it is fetched as early as
+       possible rather than waiting for the CSS to discover it. -->
+  <link rel="preload" as="image" href="assets/images/me-hero.jpg" fetchpriority="high">
+
+  <!-- Global layer first, section files last: a section can then win a
+       specificity tie against components.css without needing !important. -->
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/preloader.css">
+  <link rel="stylesheet" href="css/cursor.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/services.css">
-  <link rel="stylesheet" href="css/work.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/skills.css">
   <link rel="stylesheet" href="css/about.css">
-  <link rel="stylesheet" href="css/cta.css">
+  <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/footer.css">
 </head>
 
 <body>
+
   <a class="skip__portfolio" href="#main">Skip to content</a>
+
+  <!-- ============================================================
+       PRELOADER
+       ============================================================ -->
+  <div class="preloader__portfolio" id="preloader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="preloader__portfolio-line"> 
+      <span class="preloader__portfolio-brand">MunirAhmed.</span>
+      <!-- <span class="preloader__portfolio-word">Loading</span> -->
+      <span class="preloader__portfolio-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="preloader__portfolio-meta" aria-hidden="true">
+      <span class="preloader__portfolio-bar"><i id="preloaderBar"></i></span>
+      <span class="preloader__portfolio-count" id="preloaderCount">0%</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CUSTOM CURSOR — injected states are driven entirely from JS
+       ============================================================ -->
+  <div class="cursor__portfolio cursor__portfolio-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor__portfolio cursor__portfolio-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       BACKGROUND GRID LINES
+       ============================================================ -->
+  <div class="gridlines__portfolio" id="gridLines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
 
   <!-- ============================================================
        HEADER
@@ -49,71 +112,55 @@
   <header class="header__portfolio" id="siteHeader">
     <div class="header__portfolio-wrapper container__portfolio">
 
-      <a class="header__portfolio-logo" href="#home" aria-label="Munir Ahmed — home">
-        <span class="header__portfolio-logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" focusable="false">
-            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/>
-            <circle cx="16" cy="16" r="4" fill="currentColor"/>
-          </svg>
-        </span>
-        <span class="header__portfolio-logo-text">munir<span class="header__portfolio-logo-accent">ahmed</span></span>
-      </a>
+      <a class="header__portfolio-logo" href="#home" aria-label="Munir Ahmed — home">Munir<b>Ahmed.</b></a>
 
-      <!-- Desktop navigation -->
       <nav class="header__portfolio-nav" aria-label="Main navigation">
         <ul class="header__portfolio-nav-list">
           <li><a class="header__portfolio-nav-link is-active" href="#home" aria-current="page">Home</a></li>
-          <li><a class="header__portfolio-nav-link" href="#services">Services</a></li>
-          <li><a class="header__portfolio-nav-link" href="#work">Work</a></li>
+          <li><a class="header__portfolio-nav-link" href="#projects">Projects</a></li>
+          <li><a class="header__portfolio-nav-link" href="#skills">Skills</a></li>
           <li><a class="header__portfolio-nav-link" href="#about">About</a></li>
+          <li><a class="header__portfolio-nav-link" href="#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a class="btn__portfolio btn__portfolio--primary header__portfolio-cta" href="#contact">Contact</a>
-
-      <!-- Mobile menu button -->
-      <button class="header__portfolio-toggle" type="button"
-              id="navToggle" aria-controls="mobileDrawer" aria-expanded="false"
-              aria-label="Open navigation menu">
-        <span class="header__portfolio-toggle-bar" aria-hidden="true"></span>
-        <span class="header__portfolio-toggle-bar" aria-hidden="true"></span>
-        <span class="header__portfolio-toggle-bar" aria-hidden="true"></span>
-      </button>
-
-    </div>
-
-    <!-- Mobile drawer + backdrop -->
-    <div class="header__portfolio-backdrop" id="navBackdrop" hidden></div>
-
-    <div class="header__portfolio-drawer" id="mobileDrawer" hidden>
-      <div class="header__portfolio-drawer-head">
-        <span class="header__portfolio-drawer-title">Menu</span>
-        <button class="header__portfolio-drawer-close" type="button" id="navClose" aria-label="Close navigation menu">
+      <div class="header__portfolio-actions">
+        <a class="btn__portfolio btn__portfolio--icon" href="assets/cv/Munir-Ahmed-CV.png"
+           download aria-label="Download CV" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>
           </svg>
+        </a>
+
+        <button class="header__portfolio-burger" id="navToggle" type="button"
+                aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <span></span><span></span><span></span>
         </button>
       </div>
 
-      <nav aria-label="Mobile navigation">
-        <ul class="header__portfolio-drawer-list">
-          <li><a class="header__portfolio-drawer-link" href="#home">Home</a></li>
-          <li><a class="header__portfolio-drawer-link" href="#services">Services</a></li>
-          <li><a class="header__portfolio-drawer-link" href="#work">Work</a></li>
-          <li><a class="header__portfolio-drawer-link" href="#about">About</a></li>
-          <li><a class="header__portfolio-drawer-link" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="header__portfolio-drawer-foot">
-        <a class="btn__portfolio btn__portfolio--primary header__portfolio-drawer-btn" href="#contact">Hire me</a>
-        <p class="header__portfolio-drawer-meta">
-          <a href="mailto:munirahmedarhun@gmail.com">munirahmedarhun@gmail.com</a><br>
-          Skardu, Gilgit-Baltistan — Pakistan
-        </p>
-      </div>
     </div>
   </header>
+
+  <!-- Mobile drawer -->
+  <div class="header__portfolio-backdrop" id="navBackdrop" hidden></div>
+
+  <div class="header__portfolio-drawer" id="navDrawer" hidden>
+    <nav aria-label="Mobile navigation">
+      <ul class="header__portfolio-drawer-list">
+        <li><a class="header__portfolio-drawer-link is-active" href="#home"><span class="index__portfolio">01</span>Home</a></li>
+        <li><a class="header__portfolio-drawer-link" href="#projects"><span class="index__portfolio">02</span>Projects</a></li>
+        <li><a class="header__portfolio-drawer-link" href="#skills"><span class="index__portfolio">03</span>Skills</a></li>
+        <li><a class="header__portfolio-drawer-link" href="#about"><span class="index__portfolio">04</span>About</a></li>
+        <li><a class="header__portfolio-drawer-link" href="#contact"><span class="index__portfolio">05</span>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__portfolio-drawer-foot">
+      <a href="mailto:munirahmedarhun@gmail.com">munirahmedarhun@gmail.com</a>
+      <a href="tel:+923554523587">+92 355 4523587</a>
+      <span>Skardu, Gilgit-Baltistan, Pakistan</span>
+    </div>
+  </div>
 
   <main id="main">
 
@@ -121,340 +168,517 @@
          HERO
          ============================================================ -->
     <section class="hero__portfolio" id="home">
-      <div class="hero__portfolio-wrapper container__portfolio">
+      <div class="hero__portfolio-grid container__portfolio">
 
-        <div class="hero__portfolio-content">
-          <p class="hero__portfolio-badge">Hi, I&rsquo;m Munir Ahmed 👋</p>
+        <div class="hero__portfolio-copy">
+          <span class="eyebrow__portfolio" data-hero-in>Frontend &amp; Shopify Developer</span>
 
-          <h1 class="hero__portfolio-title">
-            Crafting Shopify stores that
-            <span class="hero__portfolio-title-accent">look sharp</span>
-            and <span class="hero__portfolio-title-accent">sell more</span>
-          </h1>
+          <h1 class="hero__portfolio-title" data-hero-in>Hi, I'm <b>Munir Ahmed</b></h1>
 
-          <p class="hero__portfolio-text">
-            Frontend &amp; Shopify developer with over 3 years of experience turning designs into
-            fast, responsive storefronts — theme customization, clean Liquid code and the small
-            details that keep customers checking out.
+          <p class="hero__portfolio-lead" data-hero-in>
+            I build fast, responsive storefronts and interfaces — Shopify themes,
+            Liquid customization and clean frontend code. Two and a half years
+            shipping work that loads quickly and holds up on every screen.
           </p>
 
-          <div class="hero__portfolio-actions">
-            <a class="btn__portfolio btn__portfolio--primary" href="#contact">Hire me</a>
-            <a class="btn__portfolio btn__portfolio--ghost" href="assets/cv/Munir-Ahmed-CV.png" download>
-              <svg class="btn__portfolio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <div class="hero__portfolio-actions" data-hero-in>
+            <a class="btn__portfolio" href="#contact" data-magnetic>
+              Contact Me
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
               </svg>
-              Download CV
             </a>
+            <a class="btn__portfolio btn__portfolio--ghost" href="#projects" data-magnetic>View Work</a>
+          </div>
+        </div>
+
+        <div class="hero__portfolio-visual" data-hero-in>
+          <span class="hero__portfolio-glow" aria-hidden="true"></span>
+          <div class="hero__portfolio-photo-wrap float__portfolio" id="heroPhoto" data-tilt>
+            <img class="hero__portfolio-photo"
+                 src="assets/images/me-hero.jpg"
+                 alt="Portrait of Munir Ahmed"
+                 width="900" height="1200"
+                 fetchpriority="high" decoding="async">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider__portfolio divider__portfolio--section container__portfolio" data-divider></div>
+
+    <!-- ============================================================
+         PROJECTS
+
+         TODO (Munir): the three cards below use the design's card anatomy
+         but the project names, descriptions and links are placeholders —
+         nothing in the CV names client work. Replace the titles, the copy
+         and the href on each "View project" link with real ones.
+         ============================================================ -->
+    <section class="section__portfolio" id="projects">
+      <div class="container__portfolio">
+
+        <div class="section__portfolio-head section__portfolio-head--center reveal__portfolio">
+          <span class="eyebrow__portfolio">Selected Work</span>
+          <h2 class="split__portfolio">My <b>Projects</b></h2>
+        </div>
+
+        <div class="projects__portfolio-grid reveal-stagger__portfolio">
+
+          <article class="card__portfolio projects__portfolio-card">
+            <div class="projects__portfolio-card-top">
+              <span class="projects__portfolio-year">2025</span>
+              <span class="badge__portfolio">Shopify</span>
+            </div>
+            <h3 class="projects__portfolio-title">Custom Shopify Theme</h3>
+            <p class="projects__portfolio-subtitle">Storefront / Liquid</p>
+            <p class="projects__portfolio-text">
+              A conversion-focused storefront built from the ground up in Liquid —
+              custom sections, a merchandising-friendly homepage and a checkout
+              flow tuned for mobile.
+            </p>
+            <div class="chip-row__portfolio">
+              <span class="chip__portfolio">Shopify</span>
+              <span class="chip__portfolio">Liquid</span>
+              <span class="chip__portfolio">JavaScript</span>
+            </div>
+            <a class="projects__portfolio-link" href="#projects">
+              View project
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="card__portfolio projects__portfolio-card">
+            <div class="projects__portfolio-card-top">
+              <span class="projects__portfolio-year">2024</span>
+              <span class="badge__portfolio">Frontend</span>
+            </div>
+            <h3 class="projects__portfolio-title">Responsive Business Site</h3>
+            <p class="projects__portfolio-subtitle">Marketing / UI</p>
+            <p class="projects__portfolio-text">
+              A hand-built marketing site in semantic HTML, CSS and vanilla
+              JavaScript. Accessible, keyboard-navigable and fast on a
+              mid-range phone.
+            </p>
+            <div class="chip-row__portfolio">
+              <span class="chip__portfolio">HTML</span>
+              <span class="chip__portfolio">CSS</span>
+              <span class="chip__portfolio">Tailwind CSS</span>
+            </div>
+            <a class="projects__portfolio-link" href="#projects">
+              View project
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="card__portfolio projects__portfolio-card">
+            <div class="projects__portfolio-card-top">
+              <span class="projects__portfolio-year">2024</span>
+              <span class="badge__portfolio">Performance</span>
+            </div>
+            <h3 class="projects__portfolio-title">Store Speed &amp; SEO Rebuild</h3>
+            <p class="projects__portfolio-subtitle">Optimization / Audit</p>
+            <p class="projects__portfolio-text">
+              Cut load time on an existing Shopify store by trimming render-blocking
+              assets, reworking image delivery and tightening the theme's
+              third-party app footprint.
+            </p>
+            <div class="chip-row__portfolio">
+              <span class="chip__portfolio">Shopify</span>
+              <span class="chip__portfolio">SEO</span>
+              <span class="chip__portfolio">Core Web Vitals</span>
+            </div>
+            <a class="projects__portfolio-link" href="#projects">
+              View project
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+              </svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="divider__portfolio divider__portfolio--section container__portfolio" data-divider></div>
+
+    <!-- ============================================================
+         SKILLS
+         ============================================================ -->
+    <section class="section__portfolio" id="skills">
+      <div class="container__portfolio">
+
+        <div class="section__portfolio-head section__portfolio-head--left reveal__portfolio">
+          <span class="eyebrow__portfolio">My Experience</span>
+          <h2 class="split__portfolio">Skills &amp; <b>Technologies</b></h2>
+        </div>
+
+        <div class="skills__portfolio-list" id="skillsAccordion">
+
+          <!-- Row 1 ships open so the section is not a wall of closed rows
+               before JavaScript has run. -->
+          <div class="skills__portfolio-item reveal__portfolio">
+            <h3 class="skills__portfolio-heading">
+              <button class="skills__portfolio-trigger" type="button"
+                      id="skillsBtn-1" aria-expanded="true" aria-controls="skillsPanel-1">
+                <span class="skills__portfolio-title">Frontend Development</span>
+                <span class="skills__portfolio-desc">Semantic markup and interfaces that hold up on every screen size.</span>
+                <span class="skills__portfolio-index index__portfolio" aria-hidden="true">[ 01 ]</span>
+                <svg class="skills__portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="skills__portfolio-panel" id="skillsPanel-1" role="region" aria-labelledby="skillsBtn-1">
+              <div class="skills__portfolio-panel-inner">
+                <ul class="skills__portfolio-bars">
+                  <li class="skills__portfolio-bar" style="--level:.95">
+                    <span class="skills__portfolio-bar-label">HTML</span>
+                    <span class="skills__portfolio-bar-value">95%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.92">
+                    <span class="skills__portfolio-bar-label">CSS</span>
+                    <span class="skills__portfolio-bar-value">92%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.85">
+                    <span class="skills__portfolio-bar-label">JavaScript</span>
+                    <span class="skills__portfolio-bar-value">85%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.90">
+                    <span class="skills__portfolio-bar-label">Responsive UI</span>
+                    <span class="skills__portfolio-bar-value">90%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
 
-          <ul class="hero__portfolio-tags">
-            <li class="hero__portfolio-tag">Shopify</li>
-            <li class="hero__portfolio-tag">Liquid</li>
-            <li class="hero__portfolio-tag">HTML &amp; CSS</li>
-            <li class="hero__portfolio-tag">JavaScript</li>
-          </ul>
-        </div>
+          <div class="skills__portfolio-item reveal__portfolio">
+            <h3 class="skills__portfolio-heading">
+              <button class="skills__portfolio-trigger" type="button"
+                      id="skillsBtn-2" aria-expanded="false" aria-controls="skillsPanel-2">
+                <span class="skills__portfolio-title">Shopify Development</span>
+                <span class="skills__portfolio-desc">Theme building, Liquid templating and third-party app integration.</span>
+                <span class="skills__portfolio-index index__portfolio" aria-hidden="true">[ 02 ]</span>
+                <svg class="skills__portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="skills__portfolio-panel" id="skillsPanel-2" role="region" aria-labelledby="skillsBtn-2" hidden>
+              <div class="skills__portfolio-panel-inner">
+                <ul class="skills__portfolio-bars">
+                  <li class="skills__portfolio-bar" style="--level:.90">
+                    <span class="skills__portfolio-bar-label">Liquid</span>
+                    <span class="skills__portfolio-bar-value">90%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.92">
+                    <span class="skills__portfolio-bar-label">Theme Customization</span>
+                    <span class="skills__portfolio-bar-value">92%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.85">
+                    <span class="skills__portfolio-bar-label">Third-party Apps</span>
+                    <span class="skills__portfolio-bar-value">85%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.88">
+                    <span class="skills__portfolio-bar-label">Speed &amp; SEO</span>
+                    <span class="skills__portfolio-bar-value">88%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
 
-        <div class="hero__portfolio-media">
-          <span class="hero__portfolio-glow" aria-hidden="true"></span>
-          <!-- PHOTO SLOT 1 of 3 — replace assets/images/me-hero.png with your own picture -->
-          <img class="hero__portfolio-photo"
-               src="./assets/images/ChatGPT Image Jul 30, 2026, 03_33_19 PM.png"
-               alt="Portrait of Munir Ahmed"
-               width="700" height="800"
-               fetchpriority="high" decoding="async">
-        </div>
+          <div class="skills__portfolio-item reveal__portfolio">
+            <h3 class="skills__portfolio-heading">
+              <button class="skills__portfolio-trigger" type="button"
+                      id="skillsBtn-3" aria-expanded="false" aria-controls="skillsPanel-3">
+                <span class="skills__portfolio-title">Frameworks &amp; Tools</span>
+                <span class="skills__portfolio-desc">The stack I reach for day to day, and how I ship it.</span>
+                <span class="skills__portfolio-index index__portfolio" aria-hidden="true">[ 03 ]</span>
+                <svg class="skills__portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="skills__portfolio-panel" id="skillsPanel-3" role="region" aria-labelledby="skillsBtn-3" hidden>
+              <div class="skills__portfolio-panel-inner">
+                <ul class="skills__portfolio-bars">
+                  <li class="skills__portfolio-bar" style="--level:.90">
+                    <span class="skills__portfolio-bar-label">Bootstrap</span>
+                    <span class="skills__portfolio-bar-value">90%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.88">
+                    <span class="skills__portfolio-bar-label">Tailwind CSS</span>
+                    <span class="skills__portfolio-bar-value">88%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.85">
+                    <span class="skills__portfolio-bar-label">Git</span>
+                    <span class="skills__portfolio-bar-value">85%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.85">
+                    <span class="skills__portfolio-bar-label">GitHub</span>
+                    <span class="skills__portfolio-bar-value">85%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
 
+          <div class="skills__portfolio-item reveal__portfolio">
+            <h3 class="skills__portfolio-heading">
+              <button class="skills__portfolio-trigger" type="button"
+                      id="skillsBtn-4" aria-expanded="false" aria-controls="skillsPanel-4">
+                <span class="skills__portfolio-title">Workflow</span>
+                <span class="skills__portfolio-desc">How I work with designers, backend teams and clients.</span>
+                <span class="skills__portfolio-index index__portfolio" aria-hidden="true">[ 04 ]</span>
+                <svg class="skills__portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="skills__portfolio-panel" id="skillsPanel-4" role="region" aria-labelledby="skillsBtn-4" hidden>
+              <div class="skills__portfolio-panel-inner">
+                <ul class="skills__portfolio-bars">
+                  <li class="skills__portfolio-bar" style="--level:.92">
+                    <span class="skills__portfolio-bar-label">Problem Solving</span>
+                    <span class="skills__portfolio-bar-value">92%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.88">
+                    <span class="skills__portfolio-bar-label">Debugging</span>
+                    <span class="skills__portfolio-bar-value">88%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.85">
+                    <span class="skills__portfolio-bar-label">UI / UX Sense</span>
+                    <span class="skills__portfolio-bar-value">85%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                  <li class="skills__portfolio-bar" style="--level:.90">
+                    <span class="skills__portfolio-bar-label">Team Collaboration</span>
+                    <span class="skills__portfolio-bar-value">90%</span>
+                    <span class="skills__portfolio-bar-track" aria-hidden="true"><i></i></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         SERVICES
-         ============================================================ -->
-    <section class="services__portfolio" id="services">
-      <div class="services__portfolio-wrapper container__portfolio">
-
-        <header class="section__portfolio-head reveal__portfolio">
-          <h2 class="section__portfolio-title">
-            My <span class="section__portfolio-title-accent">Services</span>
-          </h2>
-          <p class="section__portfolio-subtitle">Practical Shopify work that moves the numbers, not just the pixels</p>
-        </header>
-
-        <ul class="services__portfolio-grid">
-
-          <li class="services__portfolio-card reveal__portfolio">
-            <span class="services__portfolio-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false">
-                <path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <h3 class="services__portfolio-card-title">Shopify Theme Development</h3>
-            <p class="services__portfolio-card-text">
-              Custom themes and reusable sections built from scratch or on top of Dawn, so your team can
-              edit content in the admin without ever opening a code editor.
-            </p>
-          </li>
-
-          <li class="services__portfolio-card reveal__portfolio">
-            <span class="services__portfolio-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false">
-                <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <h3 class="services__portfolio-card-title">Store Customization &amp; Liquid</h3>
-            <p class="services__portfolio-card-text">
-              Product bundles, custom filters, upsells and third-party app integrations — written in clean,
-              maintainable Liquid that survives the next theme update.
-            </p>
-          </li>
-
-          <li class="services__portfolio-card reveal__portfolio">
-            <span class="services__portfolio-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false">
-                <path d="M4 18V9M10 18V5M16 18v-6M22 18H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <h3 class="services__portfolio-card-title">Speed, SEO &amp; Conversion</h3>
-            <p class="services__portfolio-card-text">
-              Trimming render-blocking scripts, lazy-loading media and tightening semantics so pages load
-              faster, rank better and turn more visitors into buyers.
-            </p>
-          </li>
-
-        </ul>
-      </div>
-    </section>
+    <div class="divider__portfolio divider__portfolio--section container__portfolio" data-divider></div>
 
     <!-- ============================================================
-         WORK
+         ABOUT
          ============================================================ -->
-    <section class="work__portfolio" id="work">
-      <div class="work__portfolio-wrapper container__portfolio">
+    <section class="section__portfolio" id="about">
+      <div class="split-grid__portfolio container__portfolio">
 
-        <header class="section__portfolio-head reveal__portfolio">
-          <h2 class="section__portfolio-title">
-            Selected <span class="section__portfolio-title-accent">Work</span>
-          </h2>
-          <p class="section__portfolio-subtitle">A few builds I enjoyed shipping — swap these for your real projects</p>
-        </header>
+        <div class="about__portfolio-head reveal__portfolio">
+          <span class="eyebrow__portfolio">Who I Am</span>
+          <h2 class="split__portfolio split__portfolio--stack">About <b>My Journey</b></h2>
+        </div>
+
+        <div class="about__portfolio-body reveal__portfolio">
+          <p>
+            I'm a <strong>frontend web developer and Shopify developer</strong> based in
+            Skardu, Gilgit-Baltistan. For the past two and a half years I've been at
+            <strong>North JS Tech</strong>, building and customizing Shopify stores —
+            tailoring themes to a brand, wiring up third-party apps, and writing the
+            clean, maintainable HTML, CSS and JavaScript underneath.
+          </p>
+          <p>
+            Most of my work lives in the details that users feel but rarely name:
+            a page that loads in under two seconds, a layout that doesn't break on a
+            small phone, a checkout that gets out of the way. I work closely with
+            design and backend teams, and I care about shipping something that's
+            <strong>fast, accessible and easy to maintain</strong> after I hand it over.
+          </p>
+
+          <dl class="about__portfolio-facts">
+            <div>
+              <dt class="about__portfolio-fact-label">| role |</dt>
+              <dd class="about__portfolio-fact-value">Frontend &amp; Shopify Developer
+                <span class="about__portfolio-fact-meta">North JS Tech, Skardu — 2023 to present</span>
+              </dd>
+            </div>
+            <div>
+              <dt class="about__portfolio-fact-label">| education |</dt>
+              <dd class="about__portfolio-fact-value">Intermediate (FSC)
+                <span class="about__portfolio-fact-meta">Boys Degree College Skardu — 2019 to 2021</span>
+              </dd>
+            </div>
+            <div>
+              <dt class="about__portfolio-fact-label">| languages |</dt>
+              <dd class="about__portfolio-fact-value">Urdu — Advanced
+                <span class="about__portfolio-fact-meta">English — Intermediate</span>
+              </dd>
+            </div>
+            <div>
+              <dt class="about__portfolio-fact-label">| based in |</dt>
+              <dd class="about__portfolio-fact-value">Skardu, Pakistan
+                <span class="about__portfolio-fact-meta">Available remote, worldwide</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
 
         <!--
-          PLACEHOLDER PROJECTS — edit the title, text, tags and href of each
-          work__portfolio-card, and replace assets/images/project-1..3.png
+          TODO (Munir): the years figure comes from the CV. The other three are
+          estimates — replace them with your real numbers before sharing this.
         -->
-        <ul class="work__portfolio-track" id="workTrack">
-
-          <li class="work__portfolio-card reveal__portfolio">
-            <div class="work__portfolio-card-media">
-              <img src="assets/images/project-1.png" alt="Screenshot of the Northline Apparel storefront"
-                   width="720" height="480" loading="lazy" decoding="async">
-            </div>
-            <div class="work__portfolio-card-body">
-              <h3 class="work__portfolio-card-title">Northline Apparel</h3>
-              <p class="work__portfolio-card-text">
-                A custom Shopify theme for a clothing label, with a size-guide drawer and a
-                mobile-first collection filter.
-              </p>
-              <ul class="work__portfolio-card-tags">
-                <li class="work__portfolio-card-tag">Shopify</li>
-                <li class="work__portfolio-card-tag">Liquid</li>
-                <li class="work__portfolio-card-tag">JavaScript</li>
-              </ul>
-              <a class="work__portfolio-card-link" href="#work">
-                View project
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </div>
-          </li>
-
-          <li class="work__portfolio-card reveal__portfolio">
-            <div class="work__portfolio-card-media">
-              <img src="assets/images/project-2.png" alt="Screenshot of the Karakoram Coffee storefront"
-                   width="720" height="480" loading="lazy" decoding="async">
-            </div>
-            <div class="work__portfolio-card-body">
-              <h3 class="work__portfolio-card-title">Karakoram Coffee</h3>
-              <p class="work__portfolio-card-text">
-                Subscription-ready coffee store — bundle builder, recurring orders and a checkout flow
-                trimmed down to two steps.
-              </p>
-              <ul class="work__portfolio-card-tags">
-                <li class="work__portfolio-card-tag">Shopify</li>
-                <li class="work__portfolio-card-tag">Subscriptions</li>
-                <li class="work__portfolio-card-tag">CSS</li>
-              </ul>
-              <a class="work__portfolio-card-link" href="#work">
-                View project
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </div>
-          </li>
-
-          <li class="work__portfolio-card reveal__portfolio">
-            <div class="work__portfolio-card-media">
-              <img src="assets/images/project-3.png" alt="Screenshot of the Studio Ledger landing page"
-                   width="720" height="480" loading="lazy" decoding="async">
-            </div>
-            <div class="work__portfolio-card-body">
-              <h3 class="work__portfolio-card-title">Studio Ledger</h3>
-              <p class="work__portfolio-card-text">
-                A landing page rebuilt in plain HTML, CSS and JavaScript — cut the payload by more than
-                half and pushed Lighthouse into the nineties.
-              </p>
-              <ul class="work__portfolio-card-tags">
-                <li class="work__portfolio-card-tag">HTML</li>
-                <li class="work__portfolio-card-tag">CSS</li>
-                <li class="work__portfolio-card-tag">Performance</li>
-              </ul>
-              <a class="work__portfolio-card-link" href="#work">
-                View project
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </div>
-          </li>
-
-        </ul>
-
-        <!-- Carousel dots: visible on mobile only, wired up in js/main.js -->
-        <div class="work__portfolio-dots" id="workDots"></div>
+        <div class="about__portfolio-stats reveal-stagger__portfolio">
+          <div>
+            <span class="about__portfolio-stat-num" data-count="2.5" data-decimals="1" data-suffix="+">2.5+</span>
+            <span class="about__portfolio-stat-label">Years Experience</span>
+          </div>
+          <div>
+            <span class="about__portfolio-stat-num" data-count="20" data-suffix="+">20+</span>
+            <span class="about__portfolio-stat-label">Projects Delivered</span>
+          </div>
+          <div>
+            <span class="about__portfolio-stat-num" data-count="10" data-suffix="+">18+</span>
+            <span class="about__portfolio-stat-label">Happy Clients</span>
+          </div>
+          <div>
+            <span class="about__portfolio-stat-num" data-count="10" data-suffix="+">13+</span>
+            <span class="about__portfolio-stat-label">Technologies Used</span>
+          </div>
+        </div>
 
       </div>
     </section>
 
+    <div class="divider__portfolio divider__portfolio--section container__portfolio" data-divider></div>
+
     <!-- ============================================================
-         ABOUT ME  (replaces the "Reviews" section from the design)
+         CONTACT
          ============================================================ -->
-    <section class="about__portfolio" id="about">
-      <div class="about__portfolio-wrapper container__portfolio">
+    <section class="section__portfolio" id="contact">
+      <div class="contact__portfolio-grid container__portfolio">
 
-        <header class="section__portfolio-head reveal__portfolio">
-          <h2 class="section__portfolio-title">
-            About <span class="section__portfolio-title-accent">Me</span>
-          </h2>
-          <p class="section__portfolio-subtitle">The short version of who you&rsquo;d be working with</p>
-        </header>
+        <div class="contact__portfolio-intro reveal__portfolio">
+          <span class="eyebrow__portfolio">Get In Touch</span>
+          <h2 class="split__portfolio split__portfolio--stack">Let's Create <b>Something New</b></h2>
 
-        <div class="about__portfolio-card reveal__portfolio">
+          <p class="contact__portfolio-text">
+            Got a store that needs building, a theme that needs fixing, or a site
+            that's loading too slowly? Send me the details and I'll get back to
+            you within a day.
+          </p>
 
-          <div class="about__portfolio-media">
-            <span class="about__portfolio-glow" aria-hidden="true"></span>
-            <!-- PHOTO SLOT 2 of 3 — replace assets/images/me-about.png with your own picture -->
-            <img class="about__portfolio-photo"
-                 src="./assets/images/ChatGPT Image Jul 30, 2026, 03_33_19 PM.png"
-                 alt="Munir Ahmed working at his desk"
-                 width="560" height="640" loading="lazy" decoding="async">
-          </div> 
+          <dl class="contact__portfolio-details">
+            <div class="meta-row__portfolio">
+              <dt>| email |</dt>
+              <dd><a href="mailto:munirahmedarhun@gmail.com">munirahmedarhun@gmail.com</a></dd>
+            </div>
+            <div class="meta-row__portfolio">
+              <dt>| phone |</dt>
+              <dd><a href="tel:+923554523587">+92 355 4523587</a></dd>
+            </div>
+            <div class="meta-row__portfolio">
+              <dt>| location |</dt>
+              <dd>Skardu, Pakistan — Remote worldwide</dd>
+            </div>
+          </dl>
 
-          <div class="about__portfolio-content">
-            <p class="about__portfolio-role">Frontend Web Developer &amp; Shopify Developer</p>
+          <!--
+            TODO (Munir): swap these two href values for your real profile URLs.
+            They point at the search pages for now rather than a dead "#".
+          -->
+          <div class="contact__portfolio-socials">
+            <a class="contact__portfolio-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4.5 9.5v10"/><circle cx="4.5" cy="5" r="1.6"/>
+                <path d="M10 19.5v-10"/><path d="M10 13.5a4 4 0 0 1 8 0v6"/>
+              </svg>
+            </a>
+            <a class="contact__portfolio-social" href="https://github.com/Munir-Ahmed07" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 19c-4 1.2-4-2.2-5.6-2.8M15 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.4-1.3 5.4-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.4 2.6 5.4 2.9 5.4 2.9a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.3c0 4.6 2.7 5.7 5.4 6a3 3 0 0 0-.8 2.3V21"/>
+              </svg>
+            </a>
+            <a class="contact__portfolio-social" href="https://wa.me/923554523587" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
+                <path d="M8.6 9c.4 2.4 2.2 4.2 4.6 4.6l1-1.4 2 .8-.3 1.6a5.9 5.9 0 0 1-6-2 5.9 5.9 0 0 1-2-6l1.6-.3.8 2Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
 
-            <p class="about__portfolio-text">
-              I&rsquo;m Munir — 22, based in Skardu in Gilgit-Baltistan, Pakistan, and three years deep into
-              building for the web. Most of that time has gone into Shopify: customizing themes, writing
-              Liquid, and making storefronts feel quick and obvious to use on a phone.
-            </p>
+        <!--
+          TODO (Munir): paste your Web3Forms access key (free, no account
+          needed at https://web3forms.com) into the value below. Until then the
+          form falls back to opening your visitor's email client, so it is
+          never silently broken.
+        -->
+        <form class="contact__portfolio-form reveal__portfolio"
+              id="contactForm"
+              action="https://api.web3forms.com/submit"
+              method="POST"
+              data-fallback-email="munirahmedarhun@gmail.com">
 
-            <p class="about__portfolio-text">
-              I currently work as a Frontend Web Developer &amp; Shopify Developer at North JS Tech in Skardu,
-              where I build tailored store features, integrate third-party apps, and work alongside design and
-              backend teams to get things shipped. Before that I finished my Intermediate (FSC) at
-              Boys Degree College Skardu.
-            </p>
+          <input type="hidden" name="access_key" value="REPLACE_WITH_YOUR_WEB3FORMS_KEY">
+          <input type="hidden" name="subject" value="New message from munirahmed.dev">
 
-            <p class="about__portfolio-text">
-              What I care about is code that the next person can actually read, layouts that hold up on a
-              small screen, and pages that load before anyone thinks about leaving.
-            </p>
-
-            <!--
-              STATS — "3+ Years" is accurate. The other three are placeholders;
-              update the data-count values and labels with your real numbers.
-            -->
-            <ul class="about__portfolio-stats">
-              <li class="about__portfolio-stat">
-                <span class="about__portfolio-stat-value" data-count="3" data-suffix="+">3+</span>
-                <span class="about__portfolio-stat-label">Years experience</span>
-              </li>
-              <li class="about__portfolio-stat">
-                <span class="about__portfolio-stat-value" data-count="25" data-suffix="+">25+</span>
-                <span class="about__portfolio-stat-label">Projects delivered</span>
-              </li>
-              <li class="about__portfolio-stat">
-                <span class="about__portfolio-stat-value" data-count="15" data-suffix="+">15+</span>
-                <span class="about__portfolio-stat-label">Happy clients</span>
-              </li>
-              <li class="about__portfolio-stat">
-                <span class="about__portfolio-stat-value" data-count="100" data-suffix="%">100%</span>
-                <span class="about__portfolio-stat-label">On-time delivery</span>
-              </li>
-            </ul>
-
-            <h3 class="about__portfolio-subhead">Skills &amp; tools</h3>
-            <ul class="about__portfolio-skills">
-              <li class="about__portfolio-skill">HTML</li>
-              <li class="about__portfolio-skill">CSS</li>
-              <li class="about__portfolio-skill">JavaScript</li>
-              <li class="about__portfolio-skill">Shopify Liquid</li>
-              <li class="about__portfolio-skill">Theme Customization</li>
-              <li class="about__portfolio-skill">Responsive UI</li>
-              <li class="about__portfolio-skill">Bootstrap</li>
-              <li class="about__portfolio-skill">Tailwind CSS</li>
-              <li class="about__portfolio-skill">Git</li>
-              <li class="about__portfolio-skill">GitHub</li>
-            </ul>
-
-            <p class="about__portfolio-languages">
-              <span class="about__portfolio-languages-label">Languages</span>
-              English (Medium) &middot; Urdu (Advanced)
-            </p>
+          <!-- Spam trap. Hidden from sight and from assistive tech; a bot that
+               fills every field will trip it. -->
+          <div class="honeypot__portfolio" aria-hidden="true">
+            <label for="botcheck">Leave this field empty</label>
+            <input id="botcheck" type="text" name="botcheck" tabindex="-1" autocomplete="off">
           </div>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         CTA BANNER
-         ============================================================ -->
-    <section class="cta__portfolio" id="contact">
-      <div class="container__portfolio">
-        <div class="cta__portfolio-wrapper reveal__portfolio">
-          <span class="cta__portfolio-watermark" aria-hidden="true">#</span>
-
-          <div class="cta__portfolio-content">
-            <h2 class="cta__portfolio-title">got a store to build?</h2>
-            <p class="cta__portfolio-text">Let&rsquo;s make it fast, clean and ready to sell.</p>
-
-            <div class="cta__portfolio-actions">
-              <a class="btn__portfolio btn__portfolio--dark" href="mailto:munirahmedarhun@gmail.com?subject=Project%20enquiry">
-                Contact now
-              </a>
-              <a class="cta__portfolio-alt" href="https://wa.me/923554523587" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M12 2a10 10 0 00-8.6 15.1L2 22l4.9-1.4A10 10 0 1012 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                  <path d="M8.5 8.8c0 3 2.7 5.7 5.7 5.7l1.2-1.6-2-.9-1 .8a5 5 0 01-2.2-2.2l.8-1-.9-2-1.6 1.2z" fill="currentColor"/>
-                </svg>
-                or message on WhatsApp
-              </a>
+          <div class="contact__portfolio-row">
+            <div class="field__portfolio">
+              <label class="field__portfolio-label" for="cName">Name</label>
+              <input class="field__portfolio-input" id="cName" type="text" name="name"
+                     placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="field__portfolio">
+              <label class="field__portfolio-label" for="cEmail">Email Address</label>
+              <input class="field__portfolio-input" id="cEmail" type="email" name="email"
+                     placeholder="you@example.com" autocomplete="email" required>
             </div>
           </div>
- 
-          <div class="cta__portfolio-media">
-            <!-- PHOTO SLOT 3 of 3 — replace assets/images/me-cta.png with your own picture -->
-            <img class="cta__portfolio-photo"
-                 src="./assets/images/ChatGPT Image Jul 30, 2026, 03_33_19 PM.png"
-                 alt="Munir Ahmed waving" 
-                 width="560" height="640" loading="lazy" decoding="async">
+
+          <div class="field__portfolio">
+            <label class="field__portfolio-label" for="cMessage">Message</label>
+            <textarea class="field__portfolio-textarea" id="cMessage" name="message"
+                      placeholder="Tell me about your project…" required></textarea>
           </div>
-        </div>
+
+          <div class="contact__portfolio-submit">
+            <button class="btn__portfolio" id="contactSubmit" type="submit" data-magnetic>
+              <span data-submit-label>Send Message</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+            <p class="status__portfolio" id="contactStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
       </div>
     </section>
 
@@ -464,168 +688,60 @@
        FOOTER
        ============================================================ -->
   <footer class="footer__portfolio">
+    <div class="container__portfolio">
 
-    <div class="footer__portfolio-top">
-      <div class="footer__portfolio-wrapper container__portfolio">
-
-        <div class="footer__portfolio-col footer__portfolio-col--brand">
-          <a class="footer__portfolio-logo" href="#home">
-            <span class="footer__portfolio-logo-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" focusable="false">
-                <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/>
-                <circle cx="16" cy="16" r="4" fill="currentColor"/>
-              </svg>
-            </span>
-            <span class="footer__portfolio-logo-text">munir<span class="footer__portfolio-logo-accent">ahmed</span></span>
-          </a>
-
-          <p class="footer__portfolio-about">
-            Shopify &amp; frontend developer helping small brands ship storefronts that load fast,
-            look sharp and are easy to run day to day.
-          </p>
-
-          <ul class="footer__portfolio-social">
-            <li>
-              <a class="footer__portfolio-social-link" href="#" aria-label="Munir Ahmed on LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05A4.2 4.2 0 0117.6 8.7c3 0 3.4 1.9 3.4 4.6V21h-4v-6.3c0-1.5-.3-2.6-1.7-2.6s-1.9 1-1.9 2.5V21h-3.4z" fill="currentColor"/>
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a class="footer__portfolio-social-link" href="#" aria-label="Munir Ahmed on GitHub">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z" fill="currentColor"/>
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a class="footer__portfolio-social-link" href="#" aria-label="Munir Ahmed on Facebook">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.24-1.46 1.49-1.46H17V4.4c-.33-.04-1.29-.13-2.4-.13-2.38 0-4 1.45-4 4.1v2.13H8v3h2.6V21z" fill="currentColor"/>
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a class="footer__portfolio-social-link" href="#" aria-label="Munir Ahmed on Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/>
-                </svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="footer__portfolio-col">
-          <h2 class="footer__portfolio-heading">Quick links</h2>
-          <ul class="footer__portfolio-list">
-            <li><a class="footer__portfolio-link" href="#home">Home</a></li>
-            <li><a class="footer__portfolio-link" href="#services">Services</a></li>
-            <li><a class="footer__portfolio-link" href="#work">Work</a></li>
-            <li><a class="footer__portfolio-link" href="#about">About me</a></li>
-            <li><a class="footer__portfolio-link" href="#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__portfolio-col">
-          <h2 class="footer__portfolio-heading">Services</h2>
-          <ul class="footer__portfolio-list">
-            <li><a class="footer__portfolio-link" href="#services">Theme development</a></li>
-            <li><a class="footer__portfolio-link" href="#services">Store customization</a></li>
-            <li><a class="footer__portfolio-link" href="#services">Liquid coding</a></li>
-            <li><a class="footer__portfolio-link" href="#services">Speed optimization</a></li>
-            <li><a class="footer__portfolio-link" href="#services">Bug fixes &amp; support</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__portfolio-col">
-          <h2 class="footer__portfolio-heading">Get in touch</h2>
-          <ul class="footer__portfolio-list footer__portfolio-list--contact">
-            <li class="footer__portfolio-contact">
-              <svg class="footer__portfolio-contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-              <a class="footer__portfolio-link" href="mailto:munirahmedarhun@gmail.com">munirahmedarhun@gmail.com</a>
-            </li>
-            <li class="footer__portfolio-contact">
-              <svg class="footer__portfolio-contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 005.5 5.5L16 12l4 1.5v3a2 2 0 01-2.2 2A15 15 0 014.5 5.2 2 2 0 016.5 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-              </svg>
-              <a class="footer__portfolio-link" href="tel:+923554523587">+92 355 4523587</a>
-            </li>
-            <li class="footer__portfolio-contact">
-              <svg class="footer__portfolio-contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-              <span class="footer__portfolio-text">Pareeshan Chowk, Skardu<br>Gilgit-Baltistan, Pakistan</span>
-            </li>
-          </ul>
-
-          <a class="btn__portfolio btn__portfolio--ghost footer__portfolio-cv" href="assets/cv/Munir-Ahmed-CV.png" download>
-            <svg class="btn__portfolio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Download CV
-          </a>
-        </div>
-
+      <div class="footer__portfolio-top">
+        <a class="footer__portfolio-logo" href="#home">Munir<b>Ahmed.</b></a>
+        <nav class="footer__portfolio-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
-    </div>
 
-    <!-- Orange bar — the signature strip from the design -->
-    <div class="footer__portfolio-bar">
-      <div class="footer__portfolio-bar-wrapper container__portfolio">
-        <a class="footer__portfolio-bar-brand" href="#home">munirahmed.dev</a>
-
-        <ul class="footer__portfolio-bar-links">
-          <li><a class="footer__portfolio-bar-link" href="#">Terms and Conditions</a></li>
-          <li><a class="footer__portfolio-bar-link" href="#">Privacy Policy</a></li>
-        </ul>
-
-        <ul class="footer__portfolio-bar-social">
-          <li>
-            <a class="footer__portfolio-bar-social-link" href="#" aria-label="Munir Ahmed on Facebook">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.24-1.46 1.49-1.46H17V4.4c-.33-.04-1.29-.13-2.4-.13-2.38 0-4 1.45-4 4.1v2.13H8v3h2.6V21z" fill="currentColor"/>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="footer__portfolio-bar-social-link" href="#" aria-label="Munir Ahmed on Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
-                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-                <circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="footer__portfolio-bar-social-link" href="#" aria-label="Munir Ahmed on LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05A4.2 4.2 0 0117.6 8.7c3 0 3.4 1.9 3.4 4.6V21h-4v-6.3c0-1.5-.3-2.6-1.7-2.6s-1.9 1-1.9 2.5V21h-3.4z" fill="currentColor"/>
-              </svg>
-            </a>
-          </li>
-        </ul>
+      <div class="footer__portfolio-bottom">
+        <p class="footer__portfolio-copy">
+          &copy; <span id="footerYear">2026</span> Munir Ahmed. Built by hand in Skardu.
+        </p>
+        <p class="footer__portfolio-copy">
+          <a href="mailto:munirahmedarhun@gmail.com">munirahmedarhun@gmail.com</a>
+        </p>
       </div>
-    </div>
 
-    <div class="footer__portfolio-copyright">
-      <p>&copy; <span id="footerYear">2026</span> Munir Ahmed. All rights reserved.</p>
     </div>
-
   </footer>
 
-  <button class="totop__portfolio" type="button" id="backToTop" aria-label="Back to top">
+  <button class="totop__portfolio" id="toTop" type="button" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 20V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 20V5"/><path d="m6 11 6-6 6 6"/>
     </svg>
   </button>
 
-  <script src="js/main.js" defer></script>
+  <!-- ============================================================
+       SCRIPTS
+
+       `defer` on every tag: it guarantees execution order, which `async`
+       does not. Versions are pinned deliberately — with no lockfile in this
+       repo, a breaking CDN release would silently take the site down.
+
+       If the CDN is unreachable the site still works: js/main.js detects the
+       missing globals and falls back to an IntersectionObserver.
+       ============================================================ -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script defer src="js/env.js"></script>
+  <script defer src="js/preloader.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/accordion.js"></script>
+  <script defer src="js/contact.js"></script>
+  <script defer src="js/cursor.js"></script>
+  <script defer src="js/scroll.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/main.js"></script>
+
 </body>
 </html>

@@ -1,204 +1,156 @@
 /* ==========================================================================
-   hero.css — the dark opening band with the orange glow behind the photo
+   HERO
+   Two columns: copy left, portrait floating on a radial glow right.
+   Below 860px it stacks with the copy first so the h1 is the LCP element
+   rather than a decorative image.
    ========================================================================== */
 
 .hero__portfolio {
   position: relative;
-  background-color: var(--color-bg-deep);
+  z-index: var(--z-body); 
+  padding-block: clamp(48px, 8vw, 80px) clamp(64px, 9vw, 80px);
   overflow: hidden;
+  /* Landing on #home directly would otherwise tuck the eyebrow under the
+     sticky header. */
+  scroll-margin-top: var(--header-h);
 }
 
-/* Soft orange wash across the whole band, as in the mockup */
-.hero__portfolio::before {
-  content: "";
-  position: absolute;
-  top: -20%;
-  right: -25%;
-  width: 90%;
-  height: 130%;
-  background: radial-gradient(ellipse at center, rgba(252, 131, 1, 0.16) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.hero__portfolio-wrapper {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(8px, 4vw, 32px);
-  padding-block: clamp(24px, 6vw, 40px) clamp(48px, 9vw, 88px);
-  text-align: center;
-}
-
-/* --- Media (photo + glow) ------------------------------------------------
-   Photo sits first on mobile: it is the focal point of the mockup.
-   Change `order` to 1 to put the text first instead.                       */
-.hero__portfolio-media {
-  position: relative;
-  order: -1;
-  width: min(100%, 340px);
+.hero__portfolio-grid {
   display: grid;
-  place-items: center;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 64px);
 }
 
-.hero__portfolio-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 118%;
-  aspect-ratio: 1;
-  background: var(--glow-brand);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
+/* ---------- Copy ------------------------------------------------------------- */
 
-.hero__portfolio-photo {
-  position: relative;
-  width: 100%;
-  height: auto;
-  /* Keeps a tall photo from dominating a short mobile viewport */
-  max-height: 56vh;
-  object-fit: contain;
-  object-position: bottom center;
-}
-
-/* --- Content ------------------------------------------------------------- */
-.hero__portfolio-content {
+.hero__portfolio-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-.hero__portfolio-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 16px;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  color: #d9d9d9;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  align-items: flex-start;
+  gap: var(--s-6);
+  order: 1;
 }
 
 .hero__portfolio-title {
-  margin-top: 18px;
   font-size: var(--fs-h1);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  font-weight: var(--fw-light);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  color: var(--c-text-2);
 }
 
-.hero__portfolio-title-accent {
-  color: var(--color-brand);
+.hero__portfolio-title b {
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
 }
 
-.hero__portfolio-text {
-  margin-top: 16px;
-  max-width: 52ch;
-  color: var(--color-text-muted);
-  font-size: var(--fs-body);
+.hero__portfolio-lead {
+  max-width: 46ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--c-text-3);
 }
 
 .hero__portfolio-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 26px;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+/* ---------- Portrait --------------------------------------------------------- */
+
+.hero__portfolio-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  order: 2;
+  isolation: isolate;
+}
+
+/* The radial glow behind the portrait. Sized off the container so it scales
+   with the layout rather than needing its own breakpoints. */
+.hero__portfolio-glow {
+  position: absolute;
+  inset: -18% -14%;
+  z-index: -1;
+  background: var(--glow-hero);
+  pointer-events: none;
+}
+
+.hero__portfolio-photo-wrap {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 3 / 4;
+  /* Every edge dissolves into the page, so the portrait reads as floating on
+     the glow the way the reference's cutout render does — no transparent PNG
+     and no visible frame.
+
+     The radii matter: they are the gradient's ENDING SHAPE, so both must be
+     at or under 50-60% for the gradient to actually reach `transparent`
+     inside the box. Anything larger and the corners never fade. */
+  -webkit-mask-image: radial-gradient(58% 62% at 50% 38%,
+                        #000 22%,
+                        rgba(0, 0, 0, .88) 52%,
+                        rgba(0, 0, 0, .38) 78%,
+                        transparent 100%);
+          mask-image: radial-gradient(58% 62% at 50% 38%,
+                        #000 22%,
+                        rgba(0, 0, 0, .88) 52%,
+                        rgba(0, 0, 0, .38) 78%,
+                        transparent 100%);
+  will-change: transform;
+}
+
+.hero__portfolio-photo {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  /* Grayscale and pulled down, but not crushed. The subject in this portrait
+     is DARKER than its studio backdrop, so darkening far enough to sink the
+     backdrop into the page would take the face with it. Instead the backdrop
+     is left reading as part of the halo — which is how the reference lights
+     its subject anyway. */
+  /* filter: grayscale(1) contrast(1.12) brightness(.58); */
+  transition: filter var(--t-slow) var(--e-smooth);
 }
 
-.hero__portfolio-actions .btn__portfolio {
-  /* Two comfortable side-by-side pills on a 360px screen, no wrap needed */
-  flex: 1 1 150px;
-  max-width: 220px;
+.hero__portfolio-visual:hover .hero__portfolio-photo {
+  filter: grayscale(1) contrast(1.08) brightness(.72);
 }
 
-.hero__portfolio-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 26px;
-}
+/* ---------- 860px and up ---------------------------------------------------------- */
 
-.hero__portfolio-tag {
-  padding: 5px 13px;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  color: var(--color-text-dim);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-/* ==========================================================================
-   560px+ — a little more room, photo can grow
-   ========================================================================== */
-@media (min-width: 560px) {
-  .hero__portfolio-media {
-    width: min(100%, 400px);
-  }
-
-  .hero__portfolio-photo {
-    max-height: 60vh;
-  }
-}
-
-/* ==========================================================================
-   860px+ — the mockup's two-column layout: text left, photo right
-   ========================================================================== */
 @media (min-width: 860px) {
-  .hero__portfolio-wrapper {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: clamp(24px, 4vw, 56px);
-    padding-block: clamp(40px, 5vw, 64px) clamp(56px, 7vw, 96px);
-    text-align: left;
+  .hero__portfolio {
+    display: flex;
+    align-items: center; 
   }
 
-  .hero__portfolio-content {
-    align-items: flex-start;
-    flex: 1 1 52%;
+  .hero__portfolio-grid {
+    grid-template-columns: 1.05fr .95fr;
+    gap: var(--gap-col);
+    width: 100%;
   }
 
-  .hero__portfolio-actions,
-  .hero__portfolio-tags {
-    justify-content: flex-start;
-    width: auto;
-  }
-
-  .hero__portfolio-actions .btn__portfolio {
-    flex: 0 0 auto;
-    max-width: none;
-  }
-
-  .hero__portfolio-media {
-    order: 0;
-    flex: 0 1 44%;
-    width: auto;
-    max-width: 460px;
-  }
-
-  .hero__portfolio-photo {
-    max-height: none;
-  }
+  .hero__portfolio-photo-wrap { width: min(100%, 460px); }
 }
 
-/* ==========================================================================
-   1200px+ — full-size hero
-   ========================================================================== */
 @media (min-width: 1200px) {
-  .hero__portfolio-media {
-    max-width: 520px;
+  .hero__portfolio-grid { grid-template-columns: 1.1fr .9fr; }
+  .hero__portfolio-photo-wrap { width: min(100%, 500px); }
+}
+
+/* ---------- Below 860px ------------------------------------------------------------ */
+
+@media (max-width: 859px) {
+  /* Cap the portrait so the copy is never pushed below the fold on a phone. */
+  .hero__portfolio-photo-wrap {
+    width: min(78%, 340px);
+    max-height: 58svh;
   }
 
-  .hero__portfolio-text {
-    font-size: 1rem;
-  }
+  .hero__portfolio-glow { inset: -6% 4%; }
 }

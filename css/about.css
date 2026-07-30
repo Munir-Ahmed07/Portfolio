@@ -1,185 +1,111 @@
 /* ==========================================================================
-   about.css — replaces the mockup's "Reviews" block, reusing its
-   large rounded bordered card as the shell.
+   ABOUT
+   Heading block left, prose right, then a hairline and a row of stat
+   counters underneath the prose column.
    ========================================================================== */
 
-.about__portfolio {
-  padding-block: 0 var(--section-space);
-}
+.about__portfolio-head { display: flex; flex-direction: column; gap: var(--s-4); }
 
-.about__portfolio-card {
+.about__portfolio-body {
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 4vw, 44px);
-  padding: clamp(24px, 4vw, 44px);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  gap: var(--s-5);
 }
 
-/* --- Photo --------------------------------------------------------------- */
-.about__portfolio-media {
-  position: relative;
+.about__portfolio-body p {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--c-text-3);
+}
+
+/* ---------- Credentials ------------------------------------------------------- */
+
+.about__portfolio-facts {
   display: grid;
-  place-items: center;
-  width: min(100%, 280px);
-  margin-inline: auto;
-  flex: none;
+  grid-template-columns: 1fr;
+  gap: var(--s-5);
+  margin-top: var(--s-4);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--c-line);
 }
 
-.about__portfolio-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 112%;
-  aspect-ratio: 1;
-  background: radial-gradient(circle, rgba(252, 131, 1, 0.32) 0%, transparent 68%);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
+@media (min-width: 560px) {
+  .about__portfolio-facts { grid-template-columns: repeat(2, 1fr); }
 }
 
-.about__portfolio-photo {
-  position: relative;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-card);
+.about__portfolio-fact-label {
+  display: block;
+  margin-bottom: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-text-5);
 }
 
-/* --- Content ------------------------------------------------------------- */
-.about__portfolio-content {
-  flex: 1;
+.about__portfolio-fact-value {
+  display: block;
+  font-size: var(--fs-body);
+  color: var(--c-text-2);
 }
 
-.about__portfolio-role {
-  color: var(--color-brand);
+.about__portfolio-fact-meta {
+  display: block;
+  margin-top: 2px;
   font-size: var(--fs-small);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  color: var(--c-text-4);
 }
 
-.about__portfolio-text {
-  margin-top: 12px;
-  color: var(--color-text-muted);
-  font-size: var(--fs-small);
-  line-height: 1.8;
-}
+/* ---------- Stats ---------------------------------------------------------------- */
 
-/* --- Stats --------------------------------------------------------------- */
 .about__portfolio-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 28px;
+  gap: var(--s-8) var(--s-6);
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--c-line-2);
 }
 
-.about__portfolio-stat {
-  padding: 16px 14px;
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  text-align: center;
+@media (min-width: 560px) {
+  .about__portfolio-stats { grid-template-columns: repeat(4, 1fr); }
 }
 
-.about__portfolio-stat-value {
+.about__portfolio-stat-num {
   display: block;
-  color: var(--color-brand);
-  font-size: clamp(1.375rem, 4.4vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-  /* Reserve the digits' width so the count-up animation cannot reflow the row */
+  font-size: var(--fs-stat);
+  font-weight: var(--fw-light);
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--c-text);
   font-variant-numeric: tabular-nums;
 }
 
 .about__portfolio-stat-label {
   display: block;
-  margin-top: 5px;
-  color: var(--color-text-dim);
-  font-size: 0.75rem;
-  line-height: 1.4;
-}
-
-/* --- Skills -------------------------------------------------------------- */
-.about__portfolio-subhead {
-  margin-top: 30px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  margin-top: var(--s-3);
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  letter-spacing: .18em;
+  line-height: 1.6;
   text-transform: uppercase;
-  color: var(--color-text);
+  color: var(--c-text-4);
 }
 
-.about__portfolio-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
+/* ---------- 860px and up ------------------------------------------------------------- */
 
-.about__portfolio-skill {
-  padding: 6px 14px;
-  background-color: var(--color-surface-2);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  font-size: 0.75rem;
-  font-weight: 500;
-  transition: border-color var(--speed) var(--ease), color var(--speed) var(--ease);
-}
-
-@media (hover: hover) {
-  .about__portfolio-skill:hover {
-    border-color: var(--color-brand);
-    color: var(--color-brand);
-  }
-}
-
-/* --- Languages ----------------------------------------------------------- */
-.about__portfolio-languages {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: var(--fs-small);
-}
-
-.about__portfolio-languages-label {
-  color: var(--color-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* ==========================================================================
-   560px+ — stats spread across four columns
-   ========================================================================== */
-@media (min-width: 560px) {
-  .about__portfolio-stats {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* ==========================================================================
-   860px+ — photo beside the text
-   ========================================================================== */
 @media (min-width: 860px) {
-  .about__portfolio-card {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-
-  .about__portfolio-media {
-    width: clamp(240px, 30%, 320px);
-    margin-inline: 0;
+  /* The heading block trails the prose as it scrolls — a small editorial
+     touch that the reference's generous left column invites. Safe here only
+     because <html> has no overflow value set (see base.css). */
+  .about__portfolio-head {
     position: sticky;
-    top: calc(var(--header-h) + 24px);
+    top: calc(var(--header-h) + 40px);
   }
 
-  .about__portfolio-text {
-    font-size: 0.9375rem;
+  /* Align the stats under the prose column rather than the full width, which
+     is how the reference sets them. */
+  .about__portfolio-stats {
+    grid-column: 2;
+    margin-top: clamp(56px, 6vw, 88px);
   }
 }
