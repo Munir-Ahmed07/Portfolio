@@ -101,16 +101,16 @@ window.PF = window.PF || {};
             say('Thanks — your message has been sent. I\'ll reply within a day.', 'ok');
             form.reset();
           } else {
-            say('That didn\'t go through. Email munirahmedarhun@gmail.com directly.', 'error');
+            say('That didn\'t go through. Email munirahmed.dev7@gmail.com directly.', 'error');
           }
         })
         ['catch'](function () {
-          say('Network error. Email munirahmedarhun@gmail.com directly.', 'error');
+          say('Network error. Email munirahmed.dev7@gmail.com directly.', 'error');
         })
-        // `finally` in a chain, so the button is re-enabled on every path —
+        // `finally` in a chain, so the button is re-enabled on every path — 
         // success, rejection and thrown handler alike.
         .then(function () { setBusy(false); }, function () { setBusy(false); });
     });
   };
 
-})(window.PF);
+})(window.PF); 
