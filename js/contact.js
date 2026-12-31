@@ -19,7 +19,32 @@ window.PF = window.PF || {};
 
   PF.contact = {};
 
+  /* A mailto: link does nothing on a computer with no mail app configured, so
+     desktop visitors go to Gmail's compose window instead. Phones keep mailto:,
+     which opens their mail app. An iPad reports itself as a Mac, hence the
+     touch check. */
+  var platform = navigator.platform || '';
+  var isDesktop = /^(Win|Linux x86|Linux i)/.test(platform) ||
+    (/^Mac/.test(platform) && !(navigator.maxTouchPoints > 1));
+
+  function gmailUrl(to, subject, body) {
+    return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) +
+      (subject ? '&su=' + encodeURIComponent(subject) : '') +
+      (body ? '&body=' + encodeURIComponent(body) : '');
+  }
+
+  function upgradeEmailLinks() {
+    if (!isDesktop) { return; }
+    u.qsa('a[href^="mailto:"]').forEach(function (link) {
+      link.href = gmailUrl(link.getAttribute('href').slice(7));
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    });
+  }
+
   PF.contact.init = function () {
+    upgradeEmailLinks();
+
     var form = document.getElementById('contactForm');
     if (!form) { return; }
 
@@ -42,8 +67,8 @@ window.PF = window.PF || {};
       if (label) { label.textContent = busy ? 'Sending…' : defaultLabel; }
     }
 
-    /* No endpoint key configured yet — hand the message to the visitor's mail
-       client so the form is never a dead end. */
+    /* No endpoint key configured yet — hand the message to Gmail (desktop) or
+       the visitor's mail app (phones) so the form is never a dead end. */
     function mailtoFallback() {
       var to = form.getAttribute('data-fallback-email');
       if (!to) { return false; }
@@ -53,6 +78,12 @@ window.PF = window.PF || {};
         'Name: ' + (data.get('name') || '') + '\n' +
         'Email: ' + (data.get('email') || '') + '\n\n' +
         (data.get('message') || '');
+
+      if (isDesktop) {
+        window.open(gmailUrl(to, 'Portfolio enquiry', body), '_blank', 'noopener');
+        say('Opening Gmail — press Send there to finish.', 'ok');
+        return true;
+      }
 
       window.location.href = 'mailto:' + to +
         '?subject=' + encodeURIComponent('Portfolio enquiry') +
