@@ -211,10 +211,9 @@
     <!-- ============================================================
          PROJECTS
 
-         TODO (Munir): the three cards below use the design's card anatomy
-         but the project names, descriptions and links are placeholders —
-         nothing in the CV names client work. Replace the titles, the copy
-         and the href on each "View project" link with real ones.
+         TODO (Munir): the four client stores are real. The three cards in
+         the second grid are still placeholders — replace their titles and
+         copy with real work, or remove them.
          ============================================================ -->
     <section class="section__portfolio" id="projects">
       <div class="container__portfolio">
@@ -222,6 +221,111 @@
         <div class="section__portfolio-head section__portfolio-head--center reveal__portfolio">
           <span class="eyebrow__portfolio">Selected Work</span>
           <h2 class="split__portfolio">My <b>Projects</b></h2>
+        </div>
+
+        <!-- Live client stores. The whole card opens the site in a new tab. -->
+        <div class="projects__portfolio-grid projects__portfolio-grid--clients reveal-stagger__portfolio">
+
+          <article class="card__portfolio projects__portfolio-card">
+            <div class="projects__portfolio-card-top">
+              <span class="projects__portfolio-year">Nutrition</span>
+              <span class="badge__portfolio">Shopify</span>
+            </div>
+            <h3 class="projects__portfolio-title">Bish Bar</h3>
+            <p class="projects__portfolio-subtitle">Protein bars for hormone health</p>
+            <p class="projects__portfolio-text">
+              Built most of the storefront's custom sections in Liquid, along with
+              the product cards and the main product page.
+            </p>
+            <div class="chip-row__portfolio">
+              <span class="chip__portfolio">Liquid</span>
+              <span class="chip__portfolio">Custom Sections</span>
+              <span class="chip__portfolio">Product Page</span>
+            </div>
+            <a class="projects__portfolio-link" href="https://bishbar.com/" target="_blank" rel="noopener noreferrer"
+               aria-label="Visit site: Bish Bar (opens in a new tab)">
+              Visit site
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="card__portfolio projects__portfolio-card">
+            <div class="projects__portfolio-card-top">
+              <span class="projects__portfolio-year">Wellness / US</span>
+              <span class="badge__portfolio">Shopify</span>
+            </div>
+            <h3 class="projects__portfolio-title">Solluna</h3>
+            <p class="projects__portfolio-subtitle">Supplements, skincare &amp; courses</p>
+            <p class="projects__portfolio-text">
+              Custom theme sections, product cards and main product template for a
+              wellness brand with a wide catalogue.
+            </p>
+            <div class="chip-row__portfolio">
+              <span class="chip__portfolio">Liquid</span>
+              <span class="chip__portfolio">Custom Sections</span>
+              <span class="chip__portfolio">Product Page</span>
+            </div>
+            <a class="projects__portfolio-link" href="https://mysolluna.com/" target="_blank" rel="noopener noreferrer"
+               aria-label="Visit site: Solluna (opens in a new tab)">
+              Visit site
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="card__portfolio projects__portfolio-card">
+            <div class="projects__portfolio-card-top">
+              <span class="projects__portfolio-year">Skincare / Germany</span>
+              <span class="badge__portfolio">Shopify</span>
+            </div>
+            <h3 class="projects__portfolio-title">Hautliebe</h3>
+            <p class="projects__portfolio-subtitle">Probiotic skincare</p>
+            <p class="projects__portfolio-text">
+              Custom sections, product cards and product page work on a
+              German-language skincare store.
+            </p>
+            <div class="chip-row__portfolio">
+              <span class="chip__portfolio">Liquid</span>
+              <span class="chip__portfolio">Custom Sections</span>
+              <span class="chip__portfolio">Product Page</span>
+            </div>
+            <a class="projects__portfolio-link" href="https://hautliebe.de/" target="_blank" rel="noopener noreferrer"
+               aria-label="Visit site: Hautliebe (opens in a new tab)">
+              Visit site
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="card__portfolio projects__portfolio-card">
+            <div class="projects__portfolio-card-top">
+              <span class="projects__portfolio-year">Apparel / NZ</span>
+              <span class="badge__portfolio">Shopify</span>
+            </div>
+            <h3 class="projects__portfolio-title">Periodt</h3>
+            <p class="projects__portfolio-subtitle">Reusable period underwear</p>
+            <p class="projects__portfolio-text">
+              Homepage and product sections, product cards and the main product page
+              for a leak-proof underwear brand.
+            </p>
+            <div class="chip-row__portfolio">
+              <span class="chip__portfolio">Liquid</span>
+              <span class="chip__portfolio">Custom Sections</span>
+              <span class="chip__portfolio">Product Page</span>
+            </div>
+            <a class="projects__portfolio-link" href="https://periodt.co/" target="_blank" rel="noopener noreferrer"
+               aria-label="Visit site: Periodt (opens in a new tab)">
+              Visit site
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+              </svg>
+            </a>
+          </article>
+
         </div>
 
         <div class="projects__portfolio-grid reveal-stagger__portfolio">
@@ -243,12 +347,6 @@
               <span class="chip__portfolio">Liquid</span>
               <span class="chip__portfolio">JavaScript</span>
             </div>
-            <a class="projects__portfolio-link" href="#projects">
-              View project
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
-              </svg>
-            </a>
           </article>
 
           <article class="card__portfolio projects__portfolio-card">
@@ -268,12 +366,6 @@
               <span class="chip__portfolio">CSS</span>
               <span class="chip__portfolio">Tailwind CSS</span>
             </div>
-            <a class="projects__portfolio-link" href="#projects">
-              View project
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
-              </svg>
-            </a>
           </article>
 
           <article class="card__portfolio projects__portfolio-card">
@@ -293,12 +385,6 @@
               <span class="chip__portfolio">SEO</span>
               <span class="chip__portfolio">Core Web Vitals</span>
             </div>
-            <a class="projects__portfolio-link" href="#projects">
-              View project
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
-              </svg>
-            </a>
           </article>
 
         </div>
